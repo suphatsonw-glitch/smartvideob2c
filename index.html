@@ -42,7 +42,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .trk label { position: absolute; left: 4px; top: 3px; font-size: 10px; color: #9fd8b4; pointer-events: none; z-index: 2; }
 .ph { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff5252; pointer-events: none; z-index: 3; }
 .panel { background: #fff; border: 1px solid var(--bd); border-radius: 14px; overflow: hidden; align-self: start; }
-.tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--bd); background: #f7fbf8; }
+.tabs { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--bd); background: #f7fbf8; }
 .tabs button { border: 0; background: none; padding: 9px 2px 7px; font-size: 12.5px; font-weight: 700; color: var(--mu); border-bottom: 3px solid transparent; cursor: pointer; }
 .tabs button b { display: block; font-size: 19px; line-height: 1.1; } .tabs button.on { color: var(--df); border-bottom-color: var(--green); background: #fff; }
 .pane { padding: 14px; display: none; } .pane.on { display: block; }
@@ -90,8 +90,16 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
 .help { background: #f7fbf8; border: 1px solid var(--bd); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; color: var(--mu); line-height: 1.6; }
 .help code { background: #e3efe7; border-radius: 5px; padding: 0 4px; color: var(--df); font-weight: 700; }
 .res { background: var(--gl); border-radius: 10px; padding: 10px; margin-top: 10px; font-size: 13.5px; }
-.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(30px); opacity: 0; background: #13261b; color: #fff; padding: 10px 16px; border-radius: 12px; z-index: 99; transition: .25s; font-weight: 700; max-width: 90vw; }
+.toast { pointer-events: none; position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(30px); opacity: 0; background: #13261b; color: #fff; padding: 10px 16px; border-radius: 12px; z-index: 99; transition: .25s; font-weight: 700; max-width: 90vw; }
 .toast.show { opacity: 1; transform: translateX(-50%); } .toast.err { background: var(--red); }
+.aihead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; } .aihead b { font-size: 16px; } .aihead .note { flex: 1; margin: 0; }
+.aic { border: 1.5px solid var(--bd); border-radius: 12px; padding: 11px; margin-bottom: 10px; background: linear-gradient(180deg, #fff, #f6fbf7); }
+.ait { font-weight: 800; font-size: 15px; }
+.aiout { border: 2px solid var(--green); border-radius: 12px; padding: 11px; margin: 10px 0; background: #fff; }
+.aiout h4 { margin: 0 0 6px; } .aiout .li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid #edf2ee; font-size: 14px; } .aiout .li:last-child { border-bottom: 0; }
+.aiout .li input { margin-top: 4px; } .aiout .li .gr { flex: 1; min-width: 0; } .aiout .txt { white-space: pre-wrap; font-size: 14px; line-height: 1.6; }
+.tsl { color: var(--df2); font-weight: 800; text-decoration: underline; cursor: pointer; }
+.aiwhy { font-size: 12.5px; color: var(--mu); }
 .busy { position: fixed; inset: 0; z-index: 60; background: rgba(10,25,15,.7); display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 20px; }
 .busy .bx { background: #13261b; border-radius: 16px; padding: 22px 26px; min-width: 280px; }
 .bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; margin: 12px 0 8px; } .bar i { display: block; height: 100%; background: #4cd07d; width: 0; }
@@ -122,7 +130,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
       <label style="font-size:13px">ภาพ <select id="fitmode" class="ib" style="padding:4px"><option value="blur">พอดี + พื้นเบลอ</option><option value="cover">เต็มจอ (ครอป)</option><option value="contain">พอดี + พื้นดำ</option></select></label></div>
   </div>
   <div class="panel">
-    <div class="tabs" id="tabs"><button type="button" data-tab="script" class="on"><b>📝</b>สคริปต์</button><button type="button" data-tab="clips"><b>🎬</b>คลิป</button><button type="button" data-tab="subs"><b>💬</b>ซับ</button><button type="button" data-tab="sound"><b>🎵</b>เสียง</button><button type="button" data-tab="out"><b>⬇️</b>ส่งออก</button></div>
+    <div class="tabs" id="tabs"><button type="button" data-tab="script" class="on"><b>📝</b>สคริปต์</button><button type="button" data-tab="ai"><b>🤖</b>AI</button><button type="button" data-tab="clips"><b>🎬</b>คลิป</button><button type="button" data-tab="subs"><b>💬</b>ซับ</button><button type="button" data-tab="sound"><b>🎵</b>เสียง</button><button type="button" data-tab="out"><b>⬇️</b>ส่งออก</button></div>
 
     <div class="pane on" id="p-script">
       <button type="button" class="btn s full" id="demo">🎞️ ลองด้วยตัวอย่าง (เสียงพากย์ + สคริปต์ + ภาพ มะพร้าวเผา)</button>
@@ -149,6 +157,48 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
       </div>
       <button type="button" class="btn p full big" id="build">🤖 สร้างคลิปเบื้องต้นจากสคริปต์</button>
       <div id="bres"></div>
+    </div>
+
+    <div class="pane" id="p-ai">
+      <div class="aihead"><b>🤖 ผู้ช่วยตัดต่อ Gemini</b><span id="aistat" class="note">ยังไม่ได้ทดสอบการเชื่อมต่อ</span><button type="button" class="btn sm" id="aiping">🔌 ทดสอบ</button></div>
+      <details class="step" id="aictx" open><summary style="cursor:pointer;font-weight:800">📋 ข้อมูลคลิป (ยิ่งบอกเยอะ Gemini ยิ่งช่วยได้ตรง)</summary>
+        <label class="lbl">สินค้า / หัวข้อคลิป</label><input class="in" id="ai-topic" placeholder="เช่น มะพร้าวเผา หอม หวาน ไม่ใส่น้ำตาล">
+        <div class="g2"><label>ลงที่ไหน<select class="in" id="ai-plat"><option>TikTok</option><option>Facebook Reels</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>LINE / Shopee / Lazada</option></select></label>
+          <label>ความยาวที่อยากได้<select class="in" id="ai-len"><option value="15">~15 วิ</option><option value="30" selected>~30 วิ</option><option value="45">~45 วิ</option><option value="60">~60 วิ</option></select></label></div>
+        <div class="g2"><label>โทนคลิป<select class="in" id="ai-tone"><option>สดใส เป็นกันเอง</option><option>น่ากิน เน้นเสียงและภาพอาหาร</option><option>โปรโมชัน เร่งให้ซื้อ</option><option>อบอุ่น เล่าเรื่อง</option><option>ให้ความรู้ น่าเชื่อถือ</option></select></label>
+          <label>คนดูหลัก<input class="in" id="ai-aud" placeholder="เช่น แม่บ้าน คนทำงาน"></label></div>
+      </details>
+
+      <div class="aic"><div class="ait">✍️ เขียนสคริปต์ + สตอรี่บอร์ด</div><p class="note">Gemini ดูภาพ/คลิปในขั้นที่ 3 แล้วเขียนประโยคพากย์ พร้อมเลือกภาพให้แต่ละประโยค ได้สคริปต์รูปแบบที่แอปใช้ทันที</p>
+        <button type="button" class="btn p full" data-ai="script">✍️ ให้ Gemini เขียนสคริปต์</button></div>
+
+      <div class="aic"><div class="ait">💬 ทำซับจากเสียงจริง</div><p class="note">Gemini ฟังเสียงพากย์ (หรือเสียงพูดในคลิป ถ้าไม่มีเสียงพากย์) แล้ววางซับตรงจังหวะพูด · ถ้ามีสคริปต์ จะใช้คำสะกดตามสคริปต์</p>
+        <label class="note"><input type="checkbox" id="ai-snap" checked> ปรับขอบซับให้ตรงช่วงหยุดหายใจ (แม่นขึ้น)</label><br>
+        <label class="note"><input type="checkbox" id="ai-keephook" checked> เก็บหัวเรื่องเดิมไว้</label>
+        <button type="button" class="btn p full" data-ai="subs">💬 ให้ Gemini ทำซับ</button></div>
+
+      <div class="aic"><div class="ait">✂️ ตัดช่วงเสียออก</div><p class="note">Gemini ฟังคลิปที่มีคนพูด หาช่วงเงียบนาน คำว่า "เอ่อ อ่า" ประโยคที่พูดซ้ำ/พูดผิด แล้วเสนอจุดตัด ให้ติ๊กเลือกก่อนตัดจริง</p>
+        <label class="note"><input type="radio" name="ai-cutw" value="sel"> เฉพาะคลิปที่เลือก</label> <label class="note"><input type="radio" name="ai-cutw" value="all" checked> ทุกคลิปวิดีโอ</label>
+        <button type="button" class="btn p full" data-ai="cuts">✂️ ให้ Gemini หาจุดตัด</button></div>
+
+      <div class="aic"><div class="ait">⭐ หาช่วงเด็ด / แตกคลิปยาวเป็นคลิปสั้น</div><p class="note">เลือกคลิปยาว Gemini จะหาช่วงที่น่าสนใจที่สุด 3–5 ช่วง พร้อมชื่อคลิปและประโยคฮุก กดใช้ช่วงไหนก็ได้</p>
+        <select class="in" id="ai-src"></select>
+        <button type="button" class="btn p full" data-ai="highlights" style="margin-top:8px">⭐ ให้ Gemini หาช่วงเด็ด</button></div>
+
+      <div class="aic"><div class="ait">🎨 แต่งสี + เปลี่ยนฉาก + เพลง อัตโนมัติ</div><p class="note">Gemini ดูทุกช็อต แล้วเลือกเอฟเฟกต์สี การเปลี่ยนฉาก และเพลงที่เข้ากับโทนคลิป (เลือกจากที่แอปมี)</p>
+        <button type="button" class="btn p full" data-ai="style">🎨 ให้ Gemini แต่งคลิป</button></div>
+
+      <div class="aic"><div class="ait">🔍 ตรวจคลิปก่อนส่งออก</div><p class="note">Gemini ดูทั้งเรื่อง ภาพ ซับ เสียง แล้วบอกจุดที่ควรแก้พร้อมเวลา (แตะเวลาเพื่อกระโดดไปดู)</p>
+        <button type="button" class="btn p full" data-ai="review">🔍 ให้ Gemini ตรวจ</button></div>
+
+      <div class="aic"><div class="ait">💡 ถาม Gemini เอง</div>
+        <select class="in" id="ai-tpl"></select>
+        <textarea class="in" id="ai-q" rows="3" style="margin-top:6px" placeholder="พิมพ์คำถาม เช่น ควรตัดตรงไหนให้สั้นเหลือ 20 วิ"></textarea>
+        <label class="note"><input type="checkbox" id="ai-qmedia" checked> แนบภาพและเสียงของคลิปปัจจุบันไปด้วย</label>
+        <button type="button" class="btn p full" data-ai="ask">💡 ถาม Gemini</button></div>
+
+      <div id="aires"></div>
+      <p class="note">ใช้ Gemini ผ่าน Apps Script ของชีตกลาง (API key เก็บในสคริปต์ ไม่อยู่ในหน้าเว็บ) · ภาพส่งเป็นภาพตัวอย่างเล็ก ๆ และเสียงแบบย่อ เพื่อให้เร็วและประหยัดโควตา · ซับภาษาไทยควรตรวจชื่อสินค้า/แบรนด์ก่อนส่งออกทุกครั้ง</p>
     </div>
 
     <div class="pane" id="p-clips">
@@ -917,6 +967,292 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
   window.addEventListener('resize', drawWave)
   if (window.__VE_TEST) window.__VE = { GL: GL, TRANS: TRANS, GLX: () => GLX, CL: () => CL, SUBS: () => SUBS, SFXE: () => SFXE, POOL: () => POOL, VOICE: () => VOICE, total: total, seek: seek, play: play, stop: stop, T: () => T, alignLines: alignLines, parseScript: parseScript }
   setSize(720, 1280); drawAll(); drawPool(); renderAt(0)
+
+  /* =====================================================================
+     🤖 ผู้ช่วยตัดต่อ Gemini — เรียกผ่าน Apps Script ชีตกลาง (action: gemini)
+     ===================================================================== */
+  const SYNC_URL = 'https://script.google.com/macros/s/AKfycbwh61f39okKUMOiZYpbgBb0iKws6CJUnzuM2usHoIGxUGbNml35yA5iZj16ssUZ2WP_/exec'
+  async function api(action, body, ms) {
+    const ctrl = window.AbortController ? new AbortController() : null, to = ctrl ? setTimeout(() => ctrl.abort(), ms || 330000) : 0
+    try {
+      const r = await fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action }, body || {})), signal: ctrl ? ctrl.signal : undefined })
+      const txt = await r.text(); let j
+      try { j = JSON.parse(txt) } catch (e) { throw new Error(/<html/i.test(txt) ? 'Apps Script ตอบเป็นหน้าเว็บ — ตรวจว่า Deploy เวอร์ชันใหม่แล้ว' : 'ข้อมูลตอบกลับผิดรูปแบบ') }
+      if (!j.ok) throw new Error(j.message || j.error || 'เกิดข้อผิดพลาด')
+      return j.data
+    } catch (e) { if (e.name === 'AbortError') throw new Error('Gemini ใช้เวลานานเกินไป ลองใหม่ หรือลดความยาวคลิป'); if (/Failed to fetch|NetworkError|Load failed/i.test(e.message)) throw new Error('ต่ออินเทอร์เน็ต/Apps Script ไม่ได้'); throw e }
+    finally { clearTimeout(to) }
+  }
+  const AIK = 've_ai_ctx'
+  const aiCtxIds = ['ai-topic', 'ai-plat', 'ai-len', 'ai-tone', 'ai-aud']
+  try { const s = JSON.parse(localStorage.getItem(AIK) || '{}'); aiCtxIds.forEach((k) => { if (s[k] != null && $('#' + k)) $('#' + k).value = s[k] }) } catch (e) { /* */ }
+  aiCtxIds.forEach((k) => { $('#' + k).onchange = () => { const s = {}; aiCtxIds.forEach((x) => { s[x] = $('#' + x).value }); try { localStorage.setItem(AIK, JSON.stringify(s)) } catch (e) { /* */ } } })
+  function ctxText() {
+    return 'ข้อมูลคลิป: สินค้า/หัวข้อ = ' + ($('#ai-topic').value.trim() || '(ไม่ระบุ)') + ' · แพลตฟอร์ม = ' + $('#ai-plat').value + ' · ความยาวเป้าหมาย ≈ ' + $('#ai-len').value + ' วินาที · โทน = ' + $('#ai-tone').value + ($('#ai-aud').value.trim() ? ' · คนดู = ' + $('#ai-aud').value.trim() : '') + ' · ร้าน Delish Foods (ผัก ผลไม้ ของแห้ง) · คลิปแนวตั้ง ภาษาไทย'
+  }
+  const SYS = 'คุณคือนักตัดต่อวิดีโอสั้นมืออาชีพสำหรับร้านค้าออนไลน์ในไทย ตอบเป็นภาษาไทย กระชับ ใช้ได้จริง เวลาเป็นวินาที (ทศนิยม 1 ตำแหน่ง) นับจากต้นไฟล์ที่ได้รับ ห้ามแต่งข้อมูลสินค้าที่ไม่เห็นหรือไม่ได้ยิน'
+
+  /* ---------- แปลงสื่อให้เล็กก่อนส่ง ---------- */
+  const blobToData = (b) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('อ่านไฟล์ไม่ได้')); r.readAsDataURL(b) })
+  const DEC = {}
+  async function decodeMedia(file, key) {
+    if (!DEC[key]) DEC[key] = file.arrayBuffer().then((ab) => audio().decodeAudioData(ab))
+    try { return await DEC[key] } catch (e) { delete DEC[key]; throw new Error('อ่านเสียงจากไฟล์ ' + (file.name || '') + ' ไม่ได้') }
+  }
+  const SR = 16000
+  // ตัดเสียงช่วง a..b → mono 16 kHz (เติมลงตำแหน่ง off ของ out)
+  function mixInto(out, buf, a, b, off) {
+    const sr = buf.sampleRate, chs = []; for (let k = 0; k < buf.numberOfChannels; k++) chs.push(buf.getChannelData(k))
+    const n = Math.min(out.length - off, Math.floor((b - a) * SR))
+    for (let i = 0; i < n; i++) { const x = (a + i / SR) * sr, j = Math.floor(x); if (j >= buf.length - 1) break; const f = x - j; let v = 0; for (const c of chs) v += c[j] + (c[j + 1] - c[j]) * f; out[off + i] += v / chs.length }
+  }
+  function wavData(f32) {
+    let peak = 0; for (let i = 0; i < f32.length; i++) peak = Math.max(peak, Math.abs(f32[i]))
+    const g = peak > 0.001 ? Math.min(8, 0.9 / peak) : 1 // ปรับให้ดังพอสำหรับถอดเสียง
+    const n = f32.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b)
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)) }
+    ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 2, true)
+    for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, f32[i] * g)) * 32767, true)
+    return blobToData(new Blob([b], { type: 'audio/wav' }))
+  }
+  const MAXSEC = 420 // ส่งเสียงไม่เกิน 7 นาที/ครั้ง
+  async function audioOfClip(c, a, b) { const buf = await decodeMedia(c.file, c.m.id); a = Math.max(0, a); b = Math.min(buf.duration, b, a + MAXSEC); const out = new Float32Array(Math.max(1, Math.floor((b - a) * SR))); mixInto(out, buf, a, b, 0); return { data: await wavData(out), a: a, b: b } }
+  // เสียงของทั้งเรื่อง: ใช้เสียงพากย์ถ้ามี ไม่มีก็รวมเสียงจากคลิปตามไทม์ไลน์
+  async function timelineAudio() {
+    if (VOICE) { const buf = await decodeMedia(VOICE.file, 'voice:' + VOICE.name + VOICE.dur); const b = Math.min(buf.duration, MAXSEC), out = new Float32Array(Math.floor(b * SR)); mixInto(out, buf, 0, b, 0); return { data: await wavData(out), src: 'เสียงพากย์', dur: b } }
+    const tt = Math.min(total(), MAXSEC), out = new Float32Array(Math.max(1, Math.floor(tt * SR))); let any = false, s = 0
+    for (const c of CL) { if (c.kind === 'video' && s < tt) { try { const buf = await decodeMedia(c.file, c.m.id); mixInto(out, buf, c.in, Math.min(c.out, c.in + tt - s), Math.floor(s * SR)); any = true } catch (e) { /* คลิปไม่มีเสียง */ } } s += len(c) }
+    if (!any) return null
+    return { data: await wavData(out), src: 'เสียงในคลิป', dur: tt }
+  }
+  // ดึงภาพนิ่งจากวิดีโอ (ใช้ตัวเล่นแยก ไม่กระทบพรีวิว)
+  async function framesOf(m, times, w) {
+    w = w || 320
+    if (m.kind === 'image') { const c = document.createElement('canvas'), i = m.el; c.width = w; c.height = Math.round(w * i.naturalHeight / i.naturalWidth) || w; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); const d = c.toDataURL('image/jpeg', 0.6); return times.map(() => d) }
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = m.url
+    await new Promise((res) => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 6000) })
+    const out = []
+    for (const t of times) {
+      await new Promise((res) => { const to = setTimeout(res, 2500); v.onseeked = () => { clearTimeout(to); res() }; try { v.currentTime = Math.max(0, Math.min(t, (v.duration || t) - 0.05)) } catch (e) { clearTimeout(to); res() } })
+      try { const c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * v.videoHeight / v.videoWidth) || Math.round(w * 16 / 9); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); out.push(c.toDataURL('image/jpeg', 0.6)) } catch (e) { out.push(m.thumb) }
+    }
+    v.removeAttribute('src'); try { v.load() } catch (e) { /* */ }
+    return out
+  }
+  async function shotFrames(max) {
+    const L = CL.slice(0, max || 40), media = []
+    for (let i = 0; i < L.length; i++) { const c = L[i], s0 = startOf(i), f = (await framesOf(c.m, [c.in + Math.max(0, c.out - c.in) / 2], 256))[0]; media.push({ label: 'ช็อต ' + (i + 1) + ' (เวลาในคลิปที่ส่งออก ' + s0.toFixed(1) + '–' + (s0 + len(c)).toFixed(1) + ' วิ · ' + (c.kind === 'video' ? 'วิดีโอ' : 'ภาพนิ่ง') + ' · เอฟเฟกต์สี ' + c.filter + ' · เปลี่ยนฉาก ' + c.trans + ')', data: f }) }
+    return media
+  }
+
+  /* ---------- เรียก Gemini ---------- */
+  function parseJSON(t) {
+    t = String(t || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '')
+    try { return JSON.parse(t) } catch (e) { const a = t.search(/[[{]/), b = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']')); if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)) } catch (e2) { /* */ } } }
+    throw new Error('Gemini ตอบไม่เป็นรูปแบบที่อ่านได้ ลองกดใหม่อีกครั้ง')
+  }
+  let AIBUSY = false
+  async function gem(label, prompt, media, json) {
+    const size = (media || []).reduce((a, m) => a + m.data.length, 0)
+    if (size > 30e6) throw new Error('ไฟล์ที่จะส่งใหญ่เกิน ลองตัดคลิปให้สั้นลง')
+    busy('🤖 ' + label + ' …', 0.15); const sub = $('#bsub'); if (sub) sub.textContent = 'กำลังส่งให้ Gemini (' + (size / 1e6).toFixed(1) + ' MB) · ปกติใช้ 10–60 วินาที'
+    let p = 0.15; const tick = setInterval(() => { p = Math.min(0.92, p + 0.03); busy('🤖 ' + label + ' …', p) }, 1500)
+    try { const r = await api('gemini', { system: SYS, prompt: ctxText() + '\n\n' + prompt, media: media || [], json: !!json }); setStat(true, r.model); return json ? parseJSON(r.text) : r.text }
+    finally { clearInterval(tick); busy(null) }
+  }
+  function setStat(ok, model, msg) { const s = $('#aistat'); s.innerHTML = ok ? '<span class="ok">✅ เชื่อมต่อแล้ว' + (model ? ' · ' + esc(model) : '') + '</span>' : '<span style="color:var(--red)">⚠️ ' + esc(msg || 'เชื่อมต่อไม่ได้') + '</span>' }
+  $('#aiping').onclick = async () => { $('#aistat').textContent = 'กำลังทดสอบ…'; try { const r = await api('gemini', { prompt: 'ตอบคำเดียวว่า พร้อม' }, 60000); setStat(true, r.model); toast('Gemini ตอบว่า: ' + r.text.trim().slice(0, 40)) } catch (e) { setStat(false, '', e.message); toast(e.message, true, 6000) } }
+  const tsLink = (s) => esc(s).replace(/\b(\d{1,2}):(\d{2}(?:\.\d)?)\b|\b(\d{1,3}(?:\.\d)?)\s*(?:วิ|วินาที|s\b)/g, (m, mm, ss, sec) => { const t = sec != null ? +sec : +mm * 60 + +ss; return '<span class="tsl" data-seek="' + t + '">' + m + '</span>' })
+  function showOut(html) { const r = $('#aires'); r.innerHTML = '<div class="aiout">' + html + '</div>'; r.scrollIntoView({ behavior: 'smooth', block: 'start' }); return r.firstChild }
+  $('#aires').addEventListener('click', (e) => { const s = e.target.closest('[data-seek]'); if (s) { stop(); seek(Math.min(+s.dataset.seek, total())) } })
+  const num = (x, d) => { const v = Number(x); return isFinite(v) ? v : (d || 0) }
+
+  /* ---------- 1) เขียนสคริปต์ ---------- */
+  async function aiScript() {
+    if (!POOL.length && !$('#ai-topic').value.trim()) throw new Error('ใส่ชื่อสินค้า หรือเพิ่มภาพ/คลิปในขั้นที่ 3 ก่อน')
+    const media = []
+    for (let i = 0; i < Math.min(POOL.length, 24); i++) { const m = POOL[i], ts = m.kind === 'video' ? [m.dur * 0.25, m.dur * 0.7] : [0]; (await framesOf(m, ts, 256)).forEach((d, k) => media.push({ label: 'ภาพที่ ' + (i + 1) + (m.kind === 'video' ? ' (วิดีโอยาว ' + m.dur.toFixed(1) + ' วิ, ภาพตัวอย่าง ' + (k + 1) + ')' : ' (ภาพนิ่ง)'), data: d })) }
+    const j = await gem('เขียนสคริปต์', 'เขียนสคริปต์พากย์สำหรับคลิปสั้นขายสินค้าตามข้อมูลด้านบน ยาวพอดีกับความยาวเป้าหมาย (พูดไทยประมาณ 4–5 พยางค์ต่อวินาที)\n' +
+      '- เปิดด้วยฮุก 1–2 วินาทีแรกที่ทำให้หยุดดู · ปิดด้วยการชวนกดสั่ง/กดตะกร้า\n- แต่ละประโยคสั้น พูดง่าย 1 ประโยค = 1 ซับ\n' +
+      (media.length ? '- เลือกภาพที่ตรงกับประโยค ใช้หมายเลขภาพตามที่แนบมา (1 ถึง ' + Math.min(POOL.length, 24) + ') ใส่ได้ 1–2 ภาพต่อประโยค\n' : '- ยังไม่มีภาพ ไม่ต้องใส่หมายเลขภาพ\n') +
+      '- มีหัวเรื่องตัวใหญ่บนจอ 1 อัน (ไม่เกิน 18 ตัวอักษร)\nตอบ JSON: {"title":"หัวเรื่องบนจอ","lines":[{"media":[1],"text":"ประโยคพากย์"}],"tips":"คำแนะนำการถ่าย/พากย์สั้น ๆ"}', media, true)
+    const lines = (j.lines || []).filter((x) => x && x.text)
+    if (!lines.length) throw new Error('Gemini ไม่ได้ส่งสคริปต์กลับมา ลองใหม่')
+    const txt = (j.title ? '# ' + j.title + '\n' : '') + lines.map((x) => { const md = (Array.isArray(x.media) ? x.media : []).map(Number).filter((n) => n >= 1 && n <= POOL.length); return (md.length ? '[' + md.join(',') + '] ' : '') + String(x.text).trim() }).join('\n')
+    const o = showOut('<h4>✍️ สคริปต์จาก Gemini</h4><textarea class="in" id="ai-sc" rows="' + Math.min(14, lines.length + 2) + '">' + esc(txt) + '</textarea>' + (j.tips ? '<p class="aiwhy">💡 ' + esc(j.tips) + '</p>' : '') +
+      '<div class="row"><button type="button" class="btn p" id="ai-scuse">✔ ใช้สคริปต์นี้</button><button type="button" class="btn" id="ai-scbuild">🤖 ใช้แล้วสร้างคลิปเลย</button><button type="button" class="btn" data-ai="script">🔄 เขียนใหม่</button></div><p class="note">อัดเสียงพากย์ตามสคริปต์นี้ แล้วนำเข้าในแท็บ 📝 ก่อนกดสร้างคลิป ซับจะตรงเสียงกว่า</p>')
+    const use = () => { $('#script').value = $('#ai-sc', o).value; toast('ใส่สคริปต์ในแท็บ 📝 แล้ว') }
+    $('#ai-scuse', o).onclick = () => { use(); setTab('script') }
+    $('#ai-scbuild', o).onclick = () => { use(); if (!POOL.length) return toast('เพิ่มภาพ/คลิปในแท็บ 📝 ก่อน', true); buildFromScript().then(() => setTab('clips')).catch((e) => toast(e.message, true)) }
+  }
+
+  /* ---------- 2) ทำซับจากเสียง ---------- */
+  function snapToPauses(list) {
+    if (!VOICE || !VOICE.segs || !VOICE.segs.length) return list
+    const ss = VOICE.segs, starts = ss.map((s) => s[0]), ends = ss.map((s) => s[1])
+    const near = (arr, t, d) => { let best = t, bd = d; arr.forEach((x) => { const k = Math.abs(x - t); if (k < bd) { bd = k; best = x } }); return best }
+    return list.map((s) => ({ a: r2(Math.max(0, near(starts, s.a, 0.45) - 0.05)), b: r2(near(ends, s.b, 0.45) + 0.1), text: s.text }))
+  }
+  async function aiSubs() {
+    if (!CL.length && !VOICE) throw new Error('ยังไม่มีคลิปหรือเสียงพากย์')
+    busy('กำลังเตรียมเสียง…', 0.05)
+    let au; try { au = await timelineAudio() } finally { busy(null) }
+    if (!au) throw new Error('ไม่พบเสียงพูด — นำเข้าเสียงพากย์ หรือใช้คลิปที่มีเสียง')
+    const scr = parseScript($('#script').value).filter((x) => x.type === 'say').map((x) => x.text)
+    const j = await gem('ทำซับ', 'ถอดเสียงพูดภาษาไทยในไฟล์เสียงที่แนบ (' + au.src + ' ยาว ' + au.dur.toFixed(1) + ' วินาที) เป็นซับไตเติลตรงจังหวะพูด\n' +
+      '- 1 ซับ ไม่เกิน 2 บรรทัด บรรทัดละไม่เกิน ~22 ตัวอักษร แบ่งตามจังหวะหายใจ ไม่ตัดกลางคำ\n- start = วินาทีที่เริ่มพูด end = วินาทีที่พูดจบ ต้องเรียงเวลาและไม่ทับกัน\n- ไม่ต้องใส่คำว่า เอ่อ อ่า\n' +
+      (scr.length ? '- นี่คือสคริปต์ที่ตั้งใจพูด ใช้คำสะกด/ชื่อสินค้าตามนี้เมื่อได้ยินตรงกัน:\n' + scr.map((s) => '  • ' + s).join('\n') + '\n' : '') +
+      'ตอบ JSON: {"subs":[{"start":0.4,"end":2.1,"text":"..."}],"keywords":["คำสำคัญ"]}', [{ label: 'ไฟล์เสียง', data: au.data }], true)
+    let list = (j.subs || []).map((s) => ({ a: num(s.start), b: num(s.end), text: String(s.text || '').trim() })).filter((s) => s.text && s.b > s.a).sort((x, y) => x.a - y.a)
+    if (!list.length) throw new Error('Gemini ไม่ได้ส่งซับกลับมา ลองใหม่')
+    if (VOICE && $('#ai-snap').checked) list = snapToPauses(list)
+    for (let i = 1; i < list.length; i++) if (list[i].a < list[i - 1].b) list[i - 1].b = Math.max(list[i - 1].a + 0.3, list[i].a - 0.02)
+    const keep = $('#ai-keephook').checked ? SUBS.filter((s) => s.style === 'hook') : []
+    const old = SUBS; SUBS = keep.concat(list.map((s) => ({ id: uid(), a: r2(s.a), b: r2(s.b), text: s.text, style: '', pos: '' })))
+    drawSubsList(); drawTracks(); renderAt(T)
+    const o = showOut('<h4>💬 ใส่ซับแล้ว ' + list.length + ' บรรทัด (จาก' + au.src + ')</h4><div class="txt">' + list.slice(0, 60).map((s) => '<span class="tsl" data-seek="' + s.a + '">' + fmt(s.a) + '</span> ' + esc(s.text)).join('\n') + '</div>' +
+      ((j.keywords || []).length ? '<p class="aiwhy">คำสำคัญที่ควรเน้น: ' + esc(j.keywords.join(', ')) + '</p>' : '') +
+      '<div class="row"><button type="button" class="btn" id="ai-subundo">↩️ กลับไปใช้ซับเดิม</button><button type="button" class="btn" id="ai-subgo">✎ แก้ซับในแท็บ 💬</button></div><p class="note">ตรวจชื่อสินค้า/แบรนด์ และคำภาษาอังกฤษอีกครั้ง Gemini ฟังไทยได้ดีแต่ยังพลาดชื่อเฉพาะได้</p>')
+    $('#ai-subundo', o).onclick = () => { SUBS = old; drawSubsList(); drawTracks(); renderAt(T); toast('กลับไปใช้ซับเดิมแล้ว') }
+    $('#ai-subgo', o).onclick = () => setTab('subs')
+  }
+
+  /* ---------- 3) หาจุดตัด ---------- */
+  async function aiCuts() {
+    const w = ($('input[name=ai-cutw]:checked') || {}).value
+    const idx = (w === 'sel' && sel >= 0 ? [sel] : CL.map((c, i) => i)).filter((i) => CL[i] && CL[i].kind === 'video')
+    if (!idx.length) throw new Error(w === 'sel' ? 'เลือกคลิปวิดีโอในแท็บ 🎬 ก่อน' : 'ยังไม่มีคลิปวิดีโอ')
+    const props = []
+    for (let n = 0; n < idx.length; n++) {
+      const i = idx[n], c = CL[i]; let au
+      busy('กำลังเตรียมคลิป ' + (n + 1) + '/' + idx.length + '…', n / idx.length)
+      try { au = await audioOfClip(c, c.in, c.out) } catch (e) { busy(null); toast('คลิป ' + (i + 1) + ' ไม่มีเสียง ข้าม', true); continue }
+      const d = au.b - au.a, fr = await framesOf(c.m, [au.a + d * 0.2, au.a + d * 0.5, au.a + d * 0.8], 224)
+      busy(null)
+      const j = await gem('หาจุดตัด คลิป ' + (i + 1), 'นี่คือเสียงและภาพตัวอย่างของคลิปที่มีคนพูด ยาว ' + d.toFixed(1) + ' วินาที (เวลา 0 = ต้นไฟล์เสียงที่แนบ)\n' +
+        'หาช่วงที่ควรตัดทิ้ง: เงียบนานเกิน 0.6 วิ, คำฟุ่มเฟือย (เอ่อ อ่า แบบว่า คือ), พูดผิดแล้วพูดใหม่ (ตัดอันที่ผิด เก็บอันที่ดีกว่า), ประโยคซ้ำ, ช่วงน่าเบื่อที่ไม่มีสาระ\n' +
+        '- อย่าตัดกลางคำ เผื่อขอบ 0.1 วิ · ถ้าคลิปดีอยู่แล้ว ส่ง cuts ว่าง\nตอบ JSON: {"cuts":[{"start":1.2,"end":2.0,"reason":"เงียบนาน"}],"note":"สรุปสั้น ๆ"}',
+        [{ label: 'เสียงคลิป ' + (i + 1), data: au.data }].concat(fr.map((f, k) => ({ label: 'ภาพตัวอย่าง ' + (k + 1), data: f }))), true)
+      ;(j.cuts || []).forEach((x) => { const a = Math.max(0, num(x.start)), b = Math.min(d, num(x.end)); if (b - a >= 0.15) props.push({ id: c.id, i: i, a: c.in + a, b: c.in + b, why: String(x.reason || '') }) })
+      if (j.note) props.push({ note: true, i: i, why: String(j.note) })
+    }
+    const cuts = props.filter((p) => !p.note)
+    if (!cuts.length) { showOut('<h4>✂️ ไม่มีจุดที่ควรตัด</h4><div class="txt">' + esc(props.map((p) => 'คลิป ' + (p.i + 1) + ': ' + p.why).join('\n') || 'คลิปดีอยู่แล้ว') + '</div>'); return }
+    const o = showOut('<h4>✂️ Gemini เสนอตัด ' + cuts.length + ' จุด (รวม ' + cuts.reduce((a, p) => a + p.b - p.a, 0).toFixed(1) + ' วิ)</h4>' +
+      cuts.map((p, k) => '<label class="li"><input type="checkbox" data-ck="' + k + '" checked><span class="gr"><b>คลิป ' + (p.i + 1) + '</b> ' + fmt(p.a) + '–' + fmt(p.b) + ' <span class="aiwhy">(' + (p.b - p.a).toFixed(1) + ' วิ) ' + esc(p.why) + '</span></span></label>').join('') +
+      props.filter((p) => p.note).map((p) => '<p class="aiwhy">คลิป ' + (p.i + 1) + ': ' + esc(p.why) + '</p>').join('') +
+      '<div class="row"><button type="button" class="btn p" id="ai-cutgo">✂️ ตัดจุดที่ติ๊ก</button></div><p class="note">เวลาเป็นเวลาในไฟล์ต้นฉบับของแต่ละคลิป · ตัดแล้วกด ↩️ ไม่ได้ ถ้าไม่ชอบให้ลบคลิปแล้วเพิ่มใหม่</p>')
+    $('#ai-cutgo', o).onclick = () => {
+      const pick = cuts.filter((p, k) => $('[data-ck="' + k + '"]', o).checked); if (!pick.length) return toast('ยังไม่ได้ติ๊ก', true)
+      let removed = 0
+      Array.from(new Set(pick.map((p) => p.id))).forEach((cid) => {
+        const i = CL.findIndex((c) => c.id === cid); if (i < 0) return
+        const c = CL[i], rs = pick.filter((p) => p.id === cid).map((p) => [p.a, p.b]).sort((x, y) => x[0] - y[0])
+        const keep = []; let t = c.in
+        rs.forEach(([a, b]) => { if (a > t + 0.15) keep.push([t, Math.min(a, c.out)]); t = Math.max(t, b) })
+        if (c.out > t + 0.15) keep.push([t, c.out])
+        if (!keep.length) return
+        const parts = keep.map(([a, b], k) => Object.assign({}, c, { id: uid(), in: r2(a), out: r2(b), hold: k === keep.length - 1 ? c.hold : 0, trans: k ? 'none' : c.trans }))
+        removed += len(c) - parts.reduce((a, p) => a + len(p), 0); CL.splice(i, 1, ...parts)
+      })
+      sel = -1; reset(); seek(0); o.innerHTML = '<h4>✅ ตัดออกแล้ว ' + removed.toFixed(1) + ' วินาที</h4><p class="note">ซับเดิมอาจไม่ตรงเวลาแล้ว — กด 💬 ให้ Gemini ทำซับ อีกครั้ง (ถ้าใช้เสียงในคลิป)</p>'
+      toast('ตัดออก ' + removed.toFixed(1) + ' วินาที')
+    }
+  }
+
+  /* ---------- 4) หาช่วงเด็ด ---------- */
+  function fillSrc() { const s = $('#ai-src'), v = s.value; const L = POOL.filter((m) => m.kind === 'video'); s.innerHTML = L.length ? L.map((m) => '<option value="' + m.id + '">ภาพที่ ' + (POOL.indexOf(m) + 1) + ' · ' + esc(m.name) + ' · ' + fmt(m.dur) + '</option>').join('') : '<option value="">ยังไม่มีวิดีโอ (เพิ่มในแท็บ 📝 ขั้นที่ 3)</option>'; if (v) s.value = v }
+  async function aiHighlights() {
+    const m = POOL.find((x) => x.id === $('#ai-src').value); if (!m) throw new Error('เลือกวิดีโอก่อน')
+    busy('กำลังเตรียมวิดีโอ…', 0.05)
+    let au = null, fr
+    try {
+      try { au = await audioOfClip({ file: m.file, m: m }, 0, m.dur) } catch (e) { au = null }
+      const n = Math.min(40, Math.max(6, Math.round(m.dur / 3))), ts = []; for (let k = 0; k < n; k++) ts.push((k + 0.5) * m.dur / n)
+      fr = (await framesOf(m, ts, 224)).map((d, k) => ({ label: 'ภาพที่วินาที ' + ts[k].toFixed(1), data: d }))
+    } finally { busy(null) }
+    const j = await gem('หาช่วงเด็ด', 'นี่คือวิดีโอยาว ' + m.dur.toFixed(1) + ' วินาที (ภาพตัวอย่างระบุวินาทีกำกับ' + (au ? ' และเสียงทั้งคลิป' : ' ไม่มีเสียง') + ')\n' +
+      'หาช่วงที่น่าสนใจที่สุด 3–5 ช่วง สำหรับทำคลิปสั้นแนวตั้ง แต่ละช่วงยาวประมาณ ' + $('#ai-len').value + ' วินาที (สั้นกว่าได้) ต้องเริ่มและจบตรงจังหวะพูดจบประโยค ไม่ตัดกลางคำ\n' +
+      'แต่ละช่วงบอก: start, end, title (ชื่อคลิป), hook (ข้อความขึ้นจอ 2 วินาทีแรก ไม่เกิน 18 ตัวอักษร), why (ทำไมน่าดู), score (1–10)\nตอบ JSON: {"clips":[{"start":0,"end":15,"title":"","hook":"","why":"","score":8}]}',
+      (au ? [{ label: 'เสียงทั้งคลิป', data: au.data }] : []).concat(fr), true)
+    const L = (j.clips || []).map((x) => ({ a: Math.max(0, num(x.start)), b: Math.min(m.dur, num(x.end)), title: String(x.title || ''), hook: String(x.hook || ''), why: String(x.why || ''), score: num(x.score) })).filter((x) => x.b - x.a >= 1).sort((x, y) => y.score - x.score)
+    if (!L.length) throw new Error('Gemini ไม่พบช่วงที่เหมาะ ลองวิดีโออื่น')
+    const o = showOut('<h4>⭐ ช่วงเด็ดจาก ' + esc(m.name) + '</h4>' + L.map((x, k) => '<div class="li"><span class="gr"><b>' + (k + 1) + '. ' + esc(x.title || 'ช่วงที่ ' + (k + 1)) + '</b> <span class="aiwhy">' + fmt(x.a) + '–' + fmt(x.b) + ' (' + (x.b - x.a).toFixed(1) + ' วิ)' + (x.score ? ' · ⭐ ' + x.score + '/10' : '') + '</span><br>ฮุก: <b>' + esc(x.hook) + '</b><br><span class="aiwhy">' + esc(x.why) + '</span></span><span><button type="button" class="btn sm p" data-hl="' + k + '" data-mode="new">ใช้ช่วงนี้</button><br><button type="button" class="btn sm" data-hl="' + k + '" data-mode="add" style="margin-top:4px">➕ ต่อท้าย</button></span></div>').join('') +
+      '<p class="note">"ใช้ช่วงนี้" = เริ่มคลิปใหม่จากช่วงนี้ พร้อมฮุกบนจอ · จากนั้นกด 💬 ทำซับ และ 🎨 แต่งคลิป ต่อได้</p>')
+    o.onclick = (e) => {
+      const b = e.target.closest('[data-hl]'); if (!b) return; const x = L[+b.dataset.hl]; stop()
+      const c = clipOf(m, r2(x.a), r2(x.b), { trans: 'none' })
+      if (b.dataset.mode === 'new') { CL = [c]; SUBS = x.hook ? [{ id: uid(), a: 0, b: Math.min(2.5, x.b - x.a), text: x.hook, style: 'hook', pos: 'top' }] : []; SFXE = [] }
+      else { const s0 = total(); c.trans = CL.length ? 'fade' : 'none'; CL.push(c); if (x.hook) SUBS.push({ id: uid(), a: r2(s0), b: r2(s0 + Math.min(2.5, x.b - x.a)), text: x.hook, style: 'hook', pos: 'top' }) }
+      if (x.title) $('#oname').value = x.title.replace(/[\\/:*?"<>|]+/g, '').slice(0, 40)
+      Object.keys(SNAP).forEach((k) => delete SNAP[k]); sel = -1; drawAll(); seek(0); toast(b.dataset.mode === 'new' ? 'ใช้ช่วงนี้แล้ว กด ▶ ดูได้เลย' : 'ต่อท้ายแล้ว')
+    }
+  }
+
+  /* ---------- 5) แต่งสี + เปลี่ยนฉาก + เพลง ---------- */
+  async function aiStyle() {
+    if (!CL.length) throw new Error('ยังไม่มีคลิป')
+    busy('กำลังเตรียมภาพแต่ละช็อต…', 0.05); let media; try { media = await shotFrames(40) } finally { busy(null) }
+    const trs = TRANS.map((t) => t[0] + ' = ' + t[1]).join(', ')
+    const j = await gem('แต่งคลิป', 'นี่คือภาพกลางของแต่ละช็อตในคลิป (' + CL.length + ' ช็อต)\nเลือกให้แต่ละช็อต:\n- filter จาก: ' + FILTERS.map((f) => f[0] + ' = ' + f[1]).join(', ') + ' (เน้นอาหารดูน่ากิน สีจริง ไม่จัดเกิน ใช้ลุคเดียวกันทั้งเรื่อง ภาพที่มืด/ซีดเลือก bright หรือ vivid)\n' +
+      '- trans (การเปลี่ยนฉากก่อนเข้าช็อตนี้ ช็อตแรกต้องเป็น none) จาก: ' + trs + ' (ไม่หวือหวาเกิน ใช้ซ้ำได้ เน้นเข้ากับจังหวะและโทน)\n' +
+      '- music 1 เพลงจาก: ' + MUSICLIB.map((x) => x[0] + ' = ' + x[1] + ' (' + x[2] + ')').join(', ') + ' หรือ "" ถ้าไม่ควรมีเพลง\n' +
+      'ตอบ JSON: {"shots":[{"shot":1,"filter":"vivid","trans":"none"}],"music":"music_piano_bright","why":"อธิบายสั้น ๆ"}', media, true)
+    const FK = FILTERS.map((f) => f[0]), TK = TRANS.map((t) => t[0]), ch = []
+    ;(j.shots || []).forEach((s) => { const i = num(s.shot) - 1, c = CL[i]; if (!c) return; const f = FK.includes(s.filter) ? s.filter : c.filter, t = i === 0 ? 'none' : (TK.includes(s.trans) ? s.trans : c.trans); ch.push({ c: c, i: i, of: c.filter, ot: c.trans, f: f, t: t }) })
+    if (!ch.length) throw new Error('Gemini ไม่ได้ส่งคำแนะนำกลับมา ลองใหม่')
+    const music = MUSICLIB.find((x) => x[0] === j.music)
+    const apply = async () => { ch.forEach((x) => { x.c.filter = x.f; x.c.trans = x.t }); if (music) await useLibMusic(music[0], true); reset() }
+    await apply()
+    const o = showOut('<h4>🎨 แต่งคลิปแล้ว</h4>' + (j.why ? '<p class="aiwhy">' + esc(j.why) + '</p>' : '') + '<div class="txt">' + ch.map((x) => 'ช็อต ' + (x.i + 1) + ': สี ' + (FILTERS.find((f) => f[0] === x.f) || [0, x.f])[1] + ' · เปลี่ยนฉาก ' + ((TRANS.find((t) => t[0] === x.t) || [0, x.t])[1])).join('\n') + (music ? '\nเพลง: ' + music[1] : '') + '</div>' +
+      '<div class="row"><button type="button" class="btn" id="ai-stundo">↩️ ย้อนกลับ</button></div>')
+    $('#ai-stundo', o).onclick = () => { ch.forEach((x) => { x.c.filter = x.of; x.c.trans = x.ot }); reset(); toast('ย้อนกลับแล้ว (เพลงเปลี่ยนเองในแท็บ 🎵)') }
+  }
+
+  /* ---------- 6) ตรวจคลิป ---------- */
+  function storyText() {
+    return 'ไทม์ไลน์ปัจจุบัน ยาว ' + total().toFixed(1) + ' วินาที ' + CL.length + ' ช็อต\nซับ:\n' + (SUBS.slice().sort((a, b) => a.a - b.a).map((s) => fmt(s.a) + '–' + fmt(s.b) + (s.style === 'hook' ? ' [หัวเรื่อง] ' : ' ') + s.text).join('\n') || '(ไม่มีซับ)') +
+      '\nเพลง: ' + (MUSIC ? MUSIC.name : 'ไม่มี') + ' · เสียงพากย์: ' + (VOICE ? 'มี ยาว ' + VOICE.dur.toFixed(1) + ' วิ' : 'ไม่มี')
+  }
+  async function aiMedia() {
+    busy('กำลังเตรียมภาพและเสียง…', 0.05)
+    try { const media = await shotFrames(36); let au = null; try { au = await timelineAudio() } catch (e) { au = null } if (au) media.unshift({ label: 'เสียงทั้งเรื่อง (' + au.src + ')', data: au.data }); return media } finally { busy(null) }
+  }
+  async function aiReview() {
+    if (!CL.length) throw new Error('ยังไม่มีคลิป')
+    const media = await aiMedia()
+    const t = await gem('ตรวจคลิป', storyText() + '\n\nตรวจคลิปนี้ก่อนโพสต์ ในฐานะนักตัดต่อมืออาชีพ ดูจังหวะ ฮุก 2 วินาทีแรก ความต่อเนื่องของภาพ ซับ (สะกด/ตรงเสียง/อ่านทัน) เสียง และ call-to-action ตอนจบ\n' +
+      'ตอบเป็นรายการ เรียงตามเวลา แต่ละข้อขึ้นต้นด้วยเวลาแบบ 0:05 แล้วบอกว่าควรแก้อะไร ทำไม และกดตรงไหนในแอปนี้ (แท็บ 📝สคริปต์ 🎬คลิป 💬ซับ 🎵เสียง) · ปิดท้ายด้วยคะแนนความพร้อม 1–10 และ 3 อย่างที่ควรแก้ก่อน', media, false)
+    showOut('<h4>🔍 ผลตรวจจาก Gemini</h4><div class="txt">' + tsLink(t) + '</div>')
+  }
+
+  /* ---------- 7) ถามเอง ---------- */
+  const TPL = [['', '— เลือกคำถามสำเร็จรูป หรือพิมพ์เอง —'],
+    ['ช่วยดูทั้งคลิปแล้วบอกจุดที่จังหวะช้า น่าเบื่อ หรือควรตัดให้กระชับ พร้อมเวลา', 'จังหวะคลิป / จุดที่ควรตัด'],
+    ['ฮุก 2 วินาทีแรกดึงคนดูพอไหม เสนอฮุกใหม่ 5 แบบ (ข้อความบนจอ + ประโยคพากย์)', 'ฮุกเปิดคลิป'],
+    ['แนะนำภาพแทรก (B-roll) ที่ควรถ่ายเพิ่ม ณ เวลาต่าง ๆ ให้คลิปน่าดูขึ้น บอกมุมกล้องที่ถ่ายง่ายด้วยมือถือ', 'ภาพที่ควรถ่ายเพิ่ม'],
+    ['ฟังเสียงแล้วบอกจุดที่เสียงดังเบาไม่เท่ากัน มีเสียงรบกวน หรือพูดไม่ชัด พร้อมเวลาและวิธีแก้ในแอปนี้', 'ปัญหาเสียง'],
+    ['เขียนแคปชันโพสต์ 3 แบบ พร้อมแฮชแท็กที่เหมาะกับแพลตฟอร์มที่ระบุ', 'แคปชัน + แฮชแท็ก'],
+    ['ถ้าจะทำเป็นคลิปสำหรับแพลตฟอร์มอื่น (TikTok, Reels, Shorts, Facebook) ควรปรับความยาว ฮุก และซับอย่างไรบ้าง', 'ปรับลงหลายแพลตฟอร์ม']]
+  $('#ai-tpl').innerHTML = opt(TPL, '')
+  $('#ai-tpl').onchange = (e) => { if (e.target.value) $('#ai-q').value = e.target.value }
+  async function aiAsk() {
+    const q = $('#ai-q').value.trim(); if (!q) throw new Error('พิมพ์คำถามก่อน')
+    const media = $('#ai-qmedia').checked && CL.length ? await aiMedia() : []
+    const t = await gem('ถาม Gemini', (CL.length ? storyText() + '\n\n' : '') + 'คำถาม: ' + q + '\nตอบเป็นข้อ ๆ ถ้าอ้างถึงเวลาให้เขียนแบบ 0:05', media, false)
+    showOut('<h4>💡 Gemini ตอบ</h4><div class="txt">' + tsLink(t) + '</div>')
+  }
+
+  const AIFN = { script: aiScript, subs: aiSubs, cuts: aiCuts, highlights: aiHighlights, style: aiStyle, review: aiReview, ask: aiAsk }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-ai]'); if (!b || !AIFN[b.dataset.ai]) return
+    if (AIBUSY) return toast('รอให้ Gemini ทำงานก่อนหน้าเสร็จก่อน', true)
+    AIBUSY = true; stop()
+    try { await AIFN[b.dataset.ai]() } catch (er) { busy(null); toast(er.message, true, 7000); if (/API key|GEMINI_API_KEY|Deploy|Apps Script/.test(er.message)) setStat(false, '', er.message) } finally { AIBUSY = false }
+  })
+  const aiTabBtn = $('#tabs [data-tab=ai]'); if (aiTabBtn) aiTabBtn.addEventListener('click', fillSrc)
+  fillSrc()
+
 })()
 </script>
 </body>
