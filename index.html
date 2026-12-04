@@ -136,7 +136,12 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
       <button type="button" class="btn s full" id="demo">🎞️ ลองด้วยตัวอย่าง (เสียงพากย์ + สคริปต์ + ภาพ มะพร้าวเผา)</button>
       <div class="step" style="margin-top:12px"><h3><span class="st">1</span>เสียงพากย์</h3>
         <label class="drop" id="vadd" for="vfile">🎙️ นำเข้าไฟล์เสียงพากย์ (mp3 / m4a / wav หรือวิดีโอที่มีเสียง)</label><input type="file" id="vfile" accept="audio/*,video/*" hidden>
-        <p class="note" id="vinfo">ยังไม่มีเสียงพากย์ · ไม่มีก็ได้ แอปจะประมาณเวลาจากความยาวข้อความ</p></div>
+        <p class="note" id="vinfo">ยังไม่มีเสียงพากย์ · ไม่มีก็ได้ แอปจะประมาณเวลาจากความยาวข้อความ</p>
+        <details class="help" id="ttsbox" style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">🤖 ไม่มีเสียงพากย์? ให้ AI พากย์จากสคริปต์ (ขั้นที่ 2)</summary>
+          <div class="g2" style="margin-top:6px"><label>เสียง<select class="in" id="tts-voice"><option value="Kore">หญิง · ชัด มั่นใจ</option><option value="Leda">หญิง · สดใส วัยรุ่น</option><option value="Aoede">หญิง · นุ่ม สบายๆ</option><option value="Puck">ชาย · ร่าเริง</option><option value="Charon">ชาย · เล่าเรื่อง</option><option value="Fenrir">ชาย · ตื่นเต้น</option></select></label>
+            <label>อารมณ์<select class="in" id="tts-style"><option value="พูดภาษาไทยแบบแม่ค้าออนไลน์ สดใส เป็นกันเอง จังหวะกระชับ">สดใส ขายของ</option><option value="พูดภาษาไทยอบอุ่น นุ่มนวล ชวนฟัง">อบอุ่น</option><option value="พูดภาษาไทยตื่นเต้น เร้าใจ เหมือนโฆษณาโปรโมชัน">ตื่นเต้น โปรแรง</option><option value="พูดภาษาไทยชัดเจน เป็นทางการ">ทางการ</option></select></label></div>
+          <button type="button" class="btn p full" id="ttsgo" style="margin-top:8px">🎙️ สร้างเสียงพากย์ AI</button>
+          <p class="note">ใช้ Gemini (ต้องมี GEMINI_API_KEY ในชีตกลาง) · ข้อความ <code>[2]</code> และบรรทัด <code>#</code> จะไม่ถูกอ่าน · ได้แล้วกด 🤖 สร้างคลิปเบื้องต้น ตามปกติ</p></details></div>
       <div class="step"><h3><span class="st">2</span>สคริปต์ / สตอรี่บอร์ด</h3>
         <textarea class="in" id="script" rows="7" placeholder="1 บรรทัด = 1 ประโยคที่พากย์ (กลายเป็นซับไทย)&#10;# ข้อความหัวเรื่อง (ขึ้นจอ ไม่ได้พากย์)&#10;[1] ประโยคแรก ใช้ภาพที่ 1&#10;[2,3] ประโยคนี้ตัดสลับภาพ 2 กับ 3&#10;ประโยคที่ไม่ระบุภาพ แอปเลือกภาพถัดไปให้"></textarea>
         <details class="help" style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">วิธีเขียนสคริปต์</summary>
@@ -160,7 +165,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     </div>
 
     <div class="pane" id="p-ai">
-      <div class="aihead"><b>🤖 ผู้ช่วยตัดต่อ Gemini</b><span id="aistat" class="note">ยังไม่ได้ทดสอบการเชื่อมต่อ</span><button type="button" class="btn sm" id="aiping">🔌 ทดสอบ</button></div>
+      <div class="aihead"><b>🤖 ผู้ช่วยตัดต่อ AI</b><select class="in" id="aiprov" style="width:auto;padding:4px 6px" title="เลือก AI ที่ใช้"><option value="auto">อัตโนมัติ (สลับเจ้าเมื่อโควตาหมด)</option><option value="gemini">Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option></select><span id="aistat" class="note">ยังไม่ได้ทดสอบการเชื่อมต่อ</span><button type="button" class="btn sm" id="aiping">🔌 ทดสอบ</button></div>
       <details class="step" id="aictx" open><summary style="cursor:pointer;font-weight:800">📋 ข้อมูลคลิป (ยิ่งบอกเยอะ Gemini ยิ่งช่วยได้ตรง)</summary>
         <label class="lbl">สินค้า / หัวข้อคลิป</label><input class="in" id="ai-topic" placeholder="เช่น มะพร้าวเผา หอม หวาน ไม่ใส่น้ำตาล">
         <div class="g2"><label>ลงที่ไหน<select class="in" id="ai-plat"><option>TikTok</option><option>Facebook Reels</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>LINE / Shopee / Lazada</option></select></label>
@@ -191,12 +196,55 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
       <div class="aic"><div class="ait">🔍 ตรวจคลิปก่อนส่งออก</div><p class="note">Gemini ดูทั้งเรื่อง ภาพ ซับ เสียง แล้วบอกจุดที่ควรแก้พร้อมเวลา (แตะเวลาเพื่อกระโดดไปดู)</p>
         <button type="button" class="btn p full" data-ai="review">🔍 ให้ Gemini ตรวจ</button></div>
 
+      <div class="aic"><div class="ait">🥁 ตัดภาพลงจังหวะเพลง</div><p class="note">แอปฟังเพลงประกอบ หาจังหวะกลอง แล้วเลื่อนจุดเปลี่ยนฉากให้ตรงจังหวะ (คิดในเครื่อง ไม่ใช้โควตา AI) · ใส่เพลงที่แท็บ 🎵 เสียง ก่อน</p>
+        <div class="g2"><label>ทุกกี่จังหวะ<select class="in" id="bt-every"><option value="1">ทุก 1 จังหวะ (เร็ว)</option><option value="2" selected>ทุก 2 จังหวะ</option><option value="4">ทุก 4 จังหวะ (ช้า)</option></select></label>
+          <label>ช็อตสั้นสุด<select class="in" id="bt-min"><option value="0.5">0.5 วิ</option><option value="0.8" selected>0.8 วิ</option><option value="1.2">1.2 วิ</option></select></label></div>
+        <button type="button" class="btn p full" id="beatgo" style="margin-top:8px">🥁 จัดจุดตัดให้ตรงจังหวะ</button><p class="note" id="beatinfo"></p></div>
+
+      <div class="aic"><div class="ait">🔍 ซูมเน้นคำเด็ด</div><p class="note">AI อ่านซับ เลือกคำขาย เช่น ราคา โปร "สดทุกวัน" แล้วใส่ซูมกระแทกสั้นๆ ตรงคำนั้น (ต้องมีซับก่อน) · เพิ่ม/ลบเองได้ที่แท็บ 🎬 คลิป</p>
+        <div class="g2"><label>ความแรง<select class="in" id="zm-s"><option value="1.12">เบา</option><option value="1.2" selected>กลาง</option><option value="1.32">แรง</option></select></label>
+          <label>จำนวน<select class="in" id="zm-n"><option value="3">น้อย (~3)</option><option value="5" selected>ปานกลาง (~5)</option><option value="8">เยอะ (~8)</option></select></label></div>
+        <button type="button" class="btn p full" data-ai="zooms" style="margin-top:8px">🔍 ให้ AI ใส่ซูมเน้น</button></div>
+
+      <div class="aic"><div class="ait">🎯 ครอปตามสินค้า / คน (คลิปแนวนอน → 9:16)</div><p class="note">AI ดูแต่ละช็อตว่าสินค้าหรือคนอยู่ตรงไหน แล้วเลื่อนกรอบให้อยู่กลางจอ ภาพเต็มจอไม่มีขอบดำ · ยกเลิกรายช็อตได้ที่แท็บ 🎬 คลิป</p>
+        <input class="in" id="rf-what" placeholder="อยากให้ตามอะไร (ไม่ใส่ = สินค้า/คนที่เด่นที่สุด) เช่น แพคสตรอเบอร์รี่">
+        <div class="g2" style="margin-top:8px"><button type="button" class="btn p" data-ai="reframe">🎯 ให้ AI ครอปตามวัตถุ</button><button type="button" class="btn" id="rfclear">↺ ยกเลิกครอปทุกช็อต</button></div></div>
+
+      <div class="aic" id="omni"><div class="ait">🎥 สร้าง / แก้คลิปด้วย Gemini Omni (ในแอป Gemini)</div>
+        <p class="note">ไม่ใช้ API ไม่เสียค่า API — แอปช่วยเขียนพรอมต์ตามสูตร <b>ใคร/อะไร + ทำอะไร + ที่ไหน + กล้อง + การเคลื่อนกล้อง + แสง + สไตล์ + เสียง + ข้อห้าม</b> แล้วกดคัดลอกไปวางในแอป Gemini (ต้องล็อกอินบัญชีที่ใช้ Omni ได้) · แนบไฟล์อ้างอิงในแอป Gemini ได้ 1 วิดีโอ + รูปสูงสุด 5 รูป</p>
+        <div class="g2"><label>แบบ<select class="in" id="om-mode"><option value="new">สร้างคลิปใหม่</option><option value="edit">แก้คลิปที่ Gemini ทำให้แล้ว</option></select></label>
+          <label>ตัวอย่างสำเร็จรูป<select class="in" id="om-tpl"><option value="">— เลือก —</option><option value="product">สินค้าหมุนโชว์ (ใช้รูปสินค้า)</option><option value="food">อาหารน่ากิน ซูมใกล้</option><option value="shop">หน้าร้าน / คาเฟ่ ดอลลี่เข้า</option><option value="walk">คนเดิน แนวตั้ง 9:16</option></select></label></div>
+        <div id="om-new">
+        <label class="lbl">ใคร / อะไร (ละเอียด เช่น สี ขนาด ฉลาก)</label><input class="in" id="om-subj" placeholder="เช่น สตรอเบอร์รี่สดในแพคใส 250 g ฉลาก Delish">
+        <label class="lbl">ทำอะไร / เกิดอะไร (บอกความเร็ว)</label><input class="in" id="om-act" placeholder="เช่น หยดน้ำค่อยๆ ไหลลงผลสตรอเบอร์รี่ช้าๆ">
+        <label class="lbl">ที่ไหน / เวลา / บรรยากาศ</label><input class="in" id="om-loc" placeholder="เช่น บนโต๊ะไม้ในร้าน ช่วงเช้า">
+        <div class="g2"><label>ขนาดภาพ<select class="in" id="om-shot"><option>Close-up (ใกล้)</option><option>Extreme Close-up (ใกล้มาก)</option><option>Medium Shot (ครึ่งตัว)</option><option>Full Shot (เต็มตัว)</option><option>Wide Shot (กว้าง)</option><option>Extreme Wide Shot (กว้างมาก)</option></select></label>
+          <label>มุมกล้อง<select class="in" id="om-ang"><option>Eye level (ระดับสายตา)</option><option>Low Angle (มุมต่ำ)</option><option>High Angle (มุมสูง)</option><option>Top-down (มองจากบน)</option><option>Over-the-shoulder (ข้ามไหล่)</option><option>POV (มุมมองคน)</option></select></label></div>
+        <div class="g2"><label>การเคลื่อนกล้อง<select class="in" id="om-move"><option>Slow Dolly In (ค่อยๆ เข้าใกล้)</option><option>Slow Orbit 180° (หมุนรอบ)</option><option>Tracking (ตามวัตถุ)</option><option>Static / Locked-off (นิ่ง)</option><option>Pan (แพนซ้าย-ขวา)</option><option>Tilt (ก้ม-เงย)</option><option>Crane (เครนขึ้น)</option><option>Drone (โดรน)</option><option>Subtle Handheld (ถือมือเบาๆ)</option></select></label>
+          <label>แสง<select class="in" id="om-light"><option>Soft Window Light (แสงหน้าต่างนุ่ม)</option><option>Golden Hour (แสงเย็นสีทอง)</option><option>Bright Studio (สตูดิโอสว่าง)</option><option>Golden Rim Light (ไฟขอบสีทอง)</option><option>Neon (แสงนีออน)</option><option>Natural Daylight (แสงธรรมชาติ)</option></select></label></div>
+        <div class="g2"><label>สไตล์ (เลือกอย่างเดียว)<select class="in" id="om-style"><option>Photorealistic Cinematic (สมจริงแบบหนัง)</option><option>Commercial Food Ad (โฆษณาอาหาร)</option><option>Clean Product Ad (โฆษณาสินค้า)</option><option>Handheld UGC (คลิปมือถือเป็นกันเอง)</option><option>Anime</option><option>3D Animation</option></select></label>
+          <label>สัดส่วน<select class="in" id="om-ar"><option>9:16 แนวตั้ง</option><option>16:9 แนวนอน</option><option>1:1 สี่เหลี่ยม</option></select></label></div>
+        <label class="lbl">เสียง (บรรยากาศ / เอฟเฟกต์ / เพลง / คนพูด)</label><input class="in" id="om-audio" placeholder="เช่น เสียงบรรยากาศร้าน ไม่มีเพลง · หรือ ผู้หญิงพูดภาษาไทยน้ำเสียงสดใส: &quot;สดทุกวัน&quot;">
+        <label class="lbl">ข้อความบนจอ (ถ้าต้องการ — บอกคำ ตำแหน่ง สี)</label><input class="in" id="om-text" placeholder="เช่น &quot;สตรอเบอร์รี่ 285.-&quot; มุมล่าง สีขาวขอบแดง ค่อยๆ เด้งขึ้น">
+        <div class="note" style="margin-top:6px">ข้อห้าม: <label><input type="checkbox" class="om-no" value="ห้ามมีตัวอักษรอื่นนอกจากที่กำหนด" checked> ไม่มีตัวหนังสืออื่น</label> <label><input type="checkbox" class="om-no" value="คงรูปทรง ฉลาก และโลโก้สินค้าตามรูปอ้างอิง ห้ามเปลี่ยน" checked> คงฉลาก/โลโก้ตามรูป</label> <label><input type="checkbox" class="om-no" value="ห้ามมีคนอื่นโผล่เข้ามา"> ไม่มีคนอื่น</label> <label><input type="checkbox" class="om-no" value="ถ่ายต่อเนื่องเทคเดียว ไม่มีการตัดภาพ (one continuous shot)" checked> เทคเดียวไม่ตัด</label></div>
+        <label class="lbl">ไฟล์อ้างอิงที่จะแนบใน Gemini (บอกหน้าที่แต่ละไฟล์)</label><input class="in" id="om-ref" placeholder="เช่น รูปที่ 1 = หน้าตาสินค้า, รูปที่ 2 = สถานที่">
+        </div>
+        <div id="om-edit" style="display:none">
+          <label class="lbl">คงไว้เหมือนเดิม</label><input class="in" id="om-keep" value="สินค้า ฉลาก ฉาก แสง และสไตล์">
+          <label class="lbl">เปลี่ยนแค่อย่างเดียว (แก้ทีละอย่างจะได้ผลแม่นกว่า)</label><input class="in" id="om-chg" placeholder="เช่น ให้กล้องเคลื่อนช้าลงครึ่งหนึ่ง / เปลี่ยนตัวหนังสือเป็น &quot;ลด 20%&quot;">
+        </div>
+        <label class="lbl">พรอมต์ (แก้เองได้)</label><textarea class="in" id="om-out" rows="7"></textarea>
+        <div class="g2" style="margin-top:6px"><button type="button" class="btn p" id="om-go">📋 คัดลอก + เปิด Gemini</button><button type="button" class="btn" id="om-copy">📋 คัดลอกอย่างเดียว</button></div>
+        <p class="note" id="om-msg">ในแอป Gemini: แนบรูป/คลิปอ้างอิง → วางพรอมต์ (Ctrl+V) → ส่ง · ได้คลิปแล้วดาวน์โหลดมาใส่แท็บ 🎬 คลิป เพื่อตัดต่อต่อ</p>
+      </div>
+
       <div class="aic"><div class="ait">💡 ถาม Gemini เอง</div>
         <select class="in" id="ai-tpl"></select>
         <textarea class="in" id="ai-q" rows="3" style="margin-top:6px" placeholder="พิมพ์คำถาม เช่น ควรตัดตรงไหนให้สั้นเหลือ 20 วิ"></textarea>
         <label class="note"><input type="checkbox" id="ai-qmedia" checked> แนบภาพและเสียงของคลิปปัจจุบันไปด้วย</label>
         <button type="button" class="btn p full" data-ai="ask">💡 ถาม Gemini</button></div>
 
+      <div id="aiready" class="note" style="margin:-4px 0 8px"></div>
       <div id="aires"></div>
       <p class="note">ใช้ Gemini ผ่าน Apps Script ของชีตกลาง (API key เก็บในสคริปต์ ไม่อยู่ในหน้าเว็บ) · ภาพส่งเป็นภาพตัวอย่างเล็ก ๆ และเสียงแบบย่อ เพื่อให้เร็วและประหยัดโควตา · ซับภาษาไทยควรตรวจชื่อสินค้า/แบรนด์ก่อนส่งออกทุกครั้ง</p>
     </div>
@@ -209,6 +257,8 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
       <div class="row"><button type="button" class="btn full" id="glxload">🌐 โหลดเอฟเฟกต์เปลี่ยนฉากเพิ่ม (GL Transitions ~100 แบบ · ฟรี)</button></div>
       <p class="note" id="glxinfo"></p>
       <div class="row"><label class="note" style="flex:1">เปลี่ยนฉากทุกคลิป <select class="in" id="transall" style="margin-top:3px"></select></label><label class="note" style="flex:1">เอฟเฟกต์สีทุกคลิป <select class="in" id="filtall" style="margin-top:3px"></select></label></div>
+      <div class="row" style="margin-top:6px"><button type="button" class="btn" id="zmadd">🔍 ใส่ซูมเน้นตรงที่เล่น</button><button type="button" class="btn" id="zmclr">ลบซูมทั้งหมด</button></div>
+      <div id="zmlist" class="note"></div>
       <div id="clips"></div>
     </div>
 
@@ -256,6 +306,13 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<script src="fx-gl-transitions.js"></script>
+<script src="fx-sfx.js"></script>
+<script src="fx-filters.js"></script>
+<script src="fx-substyles.js"></script>
+<script src="fx-fonts.js"></script>
+<script src="fx-music.js"></script>
+<script src="fx-sfxpack.js"></script>
 <script>
 (function () {
   'use strict'
@@ -269,6 +326,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
 
   const FILTERS = [['none', 'ไม่มี'], ['vivid', 'สดใส'], ['warm', 'อบอุ่น'], ['cool', 'โทนเย็น'], ['bright', 'สว่างขึ้น'], ['vintage', 'วินเทจ'], ['bw', 'ขาวดำ']]
   const FCSS = { none: 'none', vivid: 'saturate(1.35) contrast(1.08)', warm: 'sepia(.22) saturate(1.25) brightness(1.03)', cool: 'hue-rotate(-12deg) saturate(1.1) brightness(1.04)', bright: 'brightness(1.15) contrast(1.03)', vintage: 'sepia(.45) contrast(.92) brightness(1.05) saturate(.9)', bw: 'grayscale(1) contrast(1.1)' }
+  if (window.FX_FILTERS) { FILTERS.push(...window.FX_FILTERS); Object.assign(FCSS, window.FX_FCSS) } // [FX]
   const TRANS = [['none', 'ตัดตรง'], ['fade', 'จางซ้อน'], ['zoomblur', 'ซูมเบลอ'], ['whip', 'ปัดเร็ว'], ['tear', 'ฉีกกระดาษ'], ['slide', 'เลื่อนเข้า'], ['zoom', 'ซูมเข้า'], ['wipe', 'ปาดข้าง'], ['black', 'ผ่านจอดำ']]
   /* ---------- เอฟเฟกต์เปลี่ยนฉากแบบ GPU (WebGL) เขียนรูปแบบเดียวกับ GL Transitions ---------- */
   const RND = 'float rnd(vec2 co){return fract(sin(dot(co,vec2(12.9898,78.233)))*43758.5453);}\n'
@@ -290,6 +348,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     lightleak: ['แสงฟิล์ม', 'vec4 transition(vec2 uv){float s=sin(progress*3.14159);float g=smoothstep(0.,1.,1.-abs(uv.x+uv.y*.5-progress*2.2+.35));vec4 c=mix(getFromColor(uv),getToColor(uv),smoothstep(.35,.65,progress));return clamp(c+vec4(1.,.62,.28,0.)*g*s*.9,0.,1.);}'],
     dots: ['จุดกลมเปิด', 'vec4 transition(vec2 uv){vec2 g=vec2(12.*ratio,12.);vec2 f=fract(uv*g)-.5;return mix(getFromColor(uv),getToColor(uv),step(length(f),progress*.75));}']
   }
+  if (window.FX_GLFX) Object.assign(GLFX, window.FX_GLFX) // [FX]
   Object.keys(GLFX).forEach((k) => TRANS.push(['gl:' + k, GLFX[k][0]]))
   let GLX = []; try { GLX = JSON.parse(localStorage.getItem('ve_glx') || '[]') } catch (e) { GLX = [] }
   const GOOD = ['zoomblur', 'whip', 'fade', 'slide', 'gl:circleopen', 'gl:crosswarp', 'gl:dblur', 'gl:squares', 'gl:wind', 'gl:flash', 'gl:dreamy', 'gl:pixelize']
@@ -342,11 +401,17 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     return { draw: draw, ok: () => init(), test: (k) => { init(); return !!(ok && compile(k)) } }
   })()
   const TDUR = { whip: 0.32, zoomblur: 0.45, tear: 0.6, fade: 0.5, black: 0.6, slide: 0.45, zoom: 0.5, wipe: 0.45, 'gl:flash': 0.5, 'gl:glitch': 0.45, 'gl:dblur': 0.45 }
+  if (window.FX_GL_DUR) Object.assign(TDUR, window.FX_GL_DUR) // [FX]
   const STYLES = [['clean', 'ขาวขอบดำ'], ['pop', 'เด้งทีละคำ'], ['green', 'กล่องเขียว'], ['card', 'การ์ดขาว'], ['box', 'กล่องดำโปร่ง'], ['yellow', 'กล่องเหลือง'], ['hook', 'หัวเรื่องใหญ่']]
+  if (window.FXSUB) STYLES.push(...window.FXSUB.list()) // [FX]
   const POS = [['', 'ตำแหน่งหลัก'], ['top', 'ด้านบน'], ['middle', 'กลางจอ'], ['lower', 'ค่อนล่าง'], ['bottom', 'ด้านล่าง']]
   const FONTS = ['Kanit', 'Prompt', 'Noto Sans Thai', 'Sarabun', 'Mitr', 'Anuphan', 'IBM Plex Sans Thai', 'Bai Jamjuree', 'Chakra Petch', 'K2D', 'Athiti', 'Mali', 'Itim', 'Sriracha', 'Chonburi', 'Pattaya', 'Loma', 'Poppins', 'Anton']
+  if (window.FX_FONTS) FONTS.push(...window.FX_FONTS) // [FX]
   const MUSICLIB = [['music_piano_soft', 'เปียโนนุ่ม ๆ', 'อบอุ่น เล่าเรื่อง'], ['music_piano_bright', 'เปียโนสดใส', 'สินค้าใหม่ รีวิว'], ['music_upbeat', 'สนุก จังหวะเร็ว', 'โปรโมชัน เปิดตะกร้า'], ['music_lofi_chill', 'โลไฟ ชิลล์', 'บรรยากาศ ร้าน ฟาร์ม']]
+  if (window.FX_MUSIC) MUSICLIB.push(...window.FX_MUSIC) // [FX]
   const SFXLIB = [['sfx_whoosh', 'วูบ (เปลี่ยนฉาก)'], ['sfx_swipe', 'ปัดเร็ว'], ['sfx_pop', 'ป๊อป (ข้อความเด้ง)'], ['sfx_ding', 'ติ๊ง'], ['sfx_sparkle', 'วิบวับ'], ['sfx_click', 'คลิก'], ['sfx_kaching', 'กริ๊ง ขายได้']]
+  if (window.FX_SFX_FILES) SFXLIB.push(...window.FX_SFX_FILES) // [FX]
+  if (window.FXSFX) SFXLIB.push(...window.FXSFX.lib().map((x) => [x[0], x[1]])) // [FX]
   function fillTransSelects() { $('#transall').innerHTML = '<option value="">— เลือก —</option>' + transOpts('', true); const bv = $('#btrans').value || 'random'; $('#btrans').innerHTML = transOpts(bv, true) }
   fillTransSelects(); $('#filtall').innerHTML = '<option value="">— เลือก —</option>' + opt(FILTERS)
  $('#bstyle').innerHTML = opt(STYLES, 'clean')
@@ -404,7 +469,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     return m.map((x) => [Math.max(a, x[0] - padA), Math.min(b, x[1] + padB)]).filter((x) => x[1] - x[0] >= minLen)
   }
   const SFXBUF = {}
-  async function sfxBuf(key) { if (SFXBUF[key]) return SFXBUF[key]; const r = await fetch('audio/' + key + '.mp3'); if (!r.ok) throw new Error('ไม่พบเสียง ' + key); SFXBUF[key] = await audio().decodeAudioData(await r.arrayBuffer()); return SFXBUF[key] }
+  async function sfxBuf(key) { if (SFXBUF[key]) return SFXBUF[key]; if (key.startsWith('fx_') && window.FXSFX) { SFXBUF[key] = await window.FXSFX.buffer(key, audio().sampleRate); return SFXBUF[key] } const r = await fetch('audio/' + key + '.mp3'); if (!r.ok) throw new Error('ไม่พบเสียง ' + key); SFXBUF[key] = await audio().decodeAudioData(await r.arrayBuffer()); return SFXBUF[key] }
   let LIVE = []
   async function scheduleSfx(from) {
     stopSfx(); const now = AC.currentTime
@@ -540,7 +605,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     ST.style = $('#bstyle').value; syncStyleUI()
     // เสียงเอฟเฟกต์
     SFXE = []
-    if ($('#bwhoosh').checked) { let t = 0; CL.forEach((c, i) => { if (i && c.trans !== 'none') SFXE.push({ id: uid(), t: r2(Math.max(0, t - 0.18)), key: c.trans === 'whip' ? 'sfx_swipe' : c.trans === 'gl:flash' || c.trans === 'gl:lightleak' ? 'sfx_sparkle' : c.trans === 'gl:glitch' ? 'sfx_click' : 'sfx_whoosh' }); t += len(c) }) }
+    if ($('#bwhoosh').checked) { let t = 0; CL.forEach((c, i) => { if (i && c.trans !== 'none') SFXE.push({ id: uid(), t: r2(Math.max(0, t - 0.18)), key: (window.FX_GL_SFX || {})[c.trans] || (c.trans === 'whip' ? 'sfx_swipe' : c.trans === 'gl:flash' || c.trans === 'gl:lightleak' ? 'sfx_sparkle' : c.trans === 'gl:glitch' ? 'sfx_click' : 'sfx_whoosh') }); t += len(c) }) }
     if ($('#bding').checked) SUBS.filter((s) => s.style === 'hook').forEach((s) => SFXE.push({ id: uid(), t: r2(s.a), key: 'sfx_pop' }))
     // เพลง
     const mk = $('#bmusic').value; if (mk) await useLibMusic(mk, true)
@@ -582,6 +647,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
       (c.kind === 'video' ? '<div class="row"><button type="button" class="btn sm" data-a="setin">เริ่ม = ตรงที่เล่น</button><button type="button" class="btn sm" data-a="setout">จบ = ตรงที่เล่น</button><button type="button" class="btn sm s" data-a="auto">✂️ ตัดช่วงเงียบ</button></div>' : '') +
       '<div class="g2"><label>เอฟเฟกต์สี<select class="in" data-f="filter">' + opt(FILTERS, c.filter) + '</select></label><label>เปลี่ยนฉากเข้า<select class="in" data-f="trans"' + (i ? '' : ' disabled') + '>' + transOpts(i ? c.trans : 'none') + '</select></label></div>' +
       (i ? '<div class="row"><button type="button" class="btn sm s" data-a="tprev">▶ ดูรอยต่อ</button></div>' : '') +
+      (c.fx != null ? '<p class="note">🎯 ครอปตามวัตถุ (จุด ' + Math.round(c.fx * 100) + '%, ' + Math.round((c.fy ?? 0.5) * 100) + '%) <button type="button" class="btn sm" data-a="nofocus">ยกเลิกครอป</button></p>' : '') +
       (c.kind === 'video' ? '<label class="lbl">เสียงคลิป <b>' + Math.round(c.vol * 100) + '%</b></label><input type="range" min="0" max="150" data-f="vol" value="' + Math.round(c.vol * 100) + '">' : '') +
       '<div class="row"><button type="button" class="btn sm" data-a="up"' + (i ? '' : ' disabled') + '>▲</button><button type="button" class="btn sm" data-a="down"' + (i < CL.length - 1 ? '' : ' disabled') + '>▼</button><button type="button" class="btn sm" data-a="dup">⧉ สำเนา</button><span style="flex:1"></span><button type="button" class="btn sm d" data-a="del">🗑 ลบ</button></div></div></div>').join('') +
       (CL.length ? '<p class="note">ความยาวรวม ' + fmt(total()) + ' · แตะชื่อคลิปเพื่อแก้ · เปลี่ยนภาพที่ใช้ได้โดยไม่เสียเวลาที่ตั้งไว้</p>' : '<p class="note">สร้างจากสคริปต์ หรือเพิ่มวิดีโอ/รูปเพื่อเริ่ม</p>')
@@ -596,6 +662,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     const k = clipAt(T), here = k && k.i === i ? c.in + Math.min(k.local, c.out - c.in) : null
     if (a.dataset.a === 'setin') { if (here == null) return toast('เลื่อนตัวเล่นไปไว้ในคลิปนี้ก่อน', true); c.in = Math.min(here, c.out - 0.2) }
     else if (a.dataset.a === 'setout') { if (here == null) return toast('เลื่อนตัวเล่นไปไว้ในคลิปนี้ก่อน', true); c.out = Math.max(here, c.in + 0.2); c.hold = 0 }
+    else if (a.dataset.a === 'nofocus') { delete c.fx; delete c.fy }
     else if (a.dataset.a === 'up') { CL.splice(i - 1, 0, CL.splice(i, 1)[0]); sel = i - 1 }
     else if (a.dataset.a === 'down') { CL.splice(i + 1, 0, CL.splice(i, 1)[0]); sel = i + 1 }
     else if (a.dataset.a === 'dup') { CL.splice(i + 1, 0, Object.assign({}, c, { id: uid() })); sel = i + 1 }
@@ -674,12 +741,16 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     const iw = el.videoWidth || el.naturalWidth || el.width, ih = el.videoHeight || el.naturalHeight || el.height; if (!iw || !ih) return
     let zoom = 1; if (c.kind === 'image' && c.kb) zoom = 1 + 0.1 * (local / len(c))
     else if (c.kind === 'video' && c.hold && local > c.out - c.in) zoom = 1 + 0.06 * (local - (c.out - c.in)) / c.hold
-    const mode = $('#fitmode').value
+    const mode = c.fx != null ? 'cover' : $('#fitmode').value
     x.save(); x.filter = FCSS[c.filter] || 'none'
     if (mode === 'blur') { const s = Math.max(W / iw, H / ih) * 1.1; x.save(); x.filter = (FCSS[c.filter] === 'none' ? '' : FCSS[c.filter] + ' ') + 'blur(28px) brightness(.75)'; x.drawImage(el, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s); x.restore() }
     else if (mode === 'contain') { x.fillStyle = '#000'; x.fillRect(0, 0, W, H) }
     const s = (mode === 'cover' ? Math.max(W / iw, H / ih) : Math.min(W / iw, H / ih)) * zoom
-    x.drawImage(el, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s); x.restore()
+    let ox = (W - iw * s) / 2, oy = (H - ih * s) / 2
+    if (c.fx != null) { // ครอปตามวัตถุ: ให้จุด fx,fy อยู่กลางจอ (ไม่ให้เห็นขอบ)
+      ox = Math.min(0, Math.max(W - iw * s, W / 2 - c.fx * iw * s)); oy = Math.min(0, Math.max(H - ih * s, H / 2 - (c.fy ?? 0.5) * ih * s))
+    }
+    x.drawImage(el, ox, oy, iw * s, ih * s); x.restore()
   }
   // ตัดคำไทยเป็นก้อนสั้น ๆ สำหรับซับแบบเด้งทีละคำ
   const SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null
@@ -714,6 +785,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     ctx.translate(W / 2, cy); ctx.scale(sc, sc)
     lines.forEach((l, i) => {
       const y = -hgt / 2 + lh * (i + 0.5), w = ctx.measureText(l).width, pad = fs * 0.38
+      if (window.FXSUB && window.FXSUB.has(style)) { window.FXSUB.line(style, ctx, l, y, { fs, lh, w, pad, color: ST.color, hl: ST.hl, t: p, dur: s.b - s.a, c0: lines.slice(0, i).join('').length, cn: lines.join('').length, i, n: lines.length, W, H }); return } // [FX]
       const box = (fill, r) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(-w / 2 - pad, y - lh / 2 + 3, w + pad * 2, lh - 6, r); ctx.fill() }
       ctx.lineJoin = 'round'
       if (style === 'clean') { ctx.lineWidth = fs * 0.2; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(l, 0, y); ctx.fillStyle = ST.color }
@@ -729,6 +801,14 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
   }
   let TEAR = null
   const tearLine = () => { if (TEAR && TEAR.w === W) return TEAR.p; const p = []; for (let x = 0; x <= W; x += W / 24) p.push([x, (Math.random() - 0.5) * H * 0.05]); TEAR = { w: W, p: p }; return p }
+  /* ---------- ซูมเน้น (punch-in) ---------- */
+  let ZOOMS = [] // {t, d, s}
+  function zoomAt(t) {
+    let z = 1
+    for (const q of ZOOMS) { const p = t - q.t; if (p < 0 || p > q.d) continue; const ain = 0.12, aout = 0.25; let e = 1
+      if (p < ain) e = p / ain; else if (p > q.d - aout) e = Math.max(0, (q.d - p) / aout); e = e * e * (3 - 2 * e); z = Math.max(z, 1 + (q.s - 1) * e) }
+    return z
+  }
   function compose(t) {
     const k = clipAt(t)
     bctx.fillStyle = '#000'; bctx.fillRect(0, 0, W, H)
@@ -761,7 +841,9 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
         }
       }
     }
-    ctx.drawImage(base, 0, 0)
+    const zf = zoomAt(t)
+    if (zf > 1.001) { const sw = W / zf, sh = H / zf; ctx.drawImage(base, (W - sw) / 2, (H - sh) * 0.45, sw, sh, 0, 0, W, H) }
+    else ctx.drawImage(base, 0, 0)
     const tt = total()
     if ($('#fadein').checked && t < 0.4) { ctx.fillStyle = 'rgba(0,0,0,' + (1 - t / 0.4) + ')'; ctx.fillRect(0, 0, W, H) }
     if ($('#fadeout').checked && tt > 1 && t > tt - 0.8) { ctx.fillStyle = 'rgba(0,0,0,' + Math.min(1, (t - (tt - 0.8)) / 0.8) + ')'; ctx.fillRect(0, 0, W, H) }
@@ -904,7 +986,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
   }
   function setMusic(f, key) {
     if (MUSIC) MUSIC.el.pause()
-    const a = new Audio(URL.createObjectURL(f)); a.preload = 'auto'; MUSIC = { el: a, name: f.name, key: key || '' }; if (AC) hookEl(a, musicGain)
+    const a = new Audio(URL.createObjectURL(f)); a.preload = 'auto'; MUSIC = { el: a, name: f.name, key: key || '', file: f }; if (AC) hookEl(a, musicGain)
     $('#mname').textContent = '🎵 ' + ((MUSICLIB.find((m) => m[0] === key) || [0, f.name])[1]); drawLib()
   }
   $('#mup').onclick = () => $('#mfile').click()
@@ -965,7 +1047,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
   function setTab(n) { $$('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === n)); $$('.pane').forEach((p) => p.classList.toggle('on', p.id === 'p-' + n)) }
   $('#tabs').onclick = (e) => { const b = e.target.closest('[data-tab]'); if (b) { setTab(b.dataset.tab); if (b.dataset.tab === 'sound' || b.dataset.tab === 'script') drawWave() } }
   window.addEventListener('resize', drawWave)
-  if (window.__VE_TEST) window.__VE = { GL: GL, TRANS: TRANS, GLX: () => GLX, CL: () => CL, SUBS: () => SUBS, SFXE: () => SFXE, POOL: () => POOL, VOICE: () => VOICE, total: total, seek: seek, play: play, stop: stop, T: () => T, alignLines: alignLines, parseScript: parseScript }
+  if (window.__VE_TEST) window.__VE = { ZOOMS: () => ZOOMS, setZ: (z) => { ZOOMS = z }, GL: GL, TRANS: TRANS, GLX: () => GLX, CL: () => CL, SUBS: () => SUBS, SFXE: () => SFXE, POOL: () => POOL, VOICE: () => VOICE, total: total, seek: seek, play: play, stop: stop, T: () => T, alignLines: alignLines, parseScript: parseScript }
   setSize(720, 1280); drawAll(); drawPool(); renderAt(0)
 
   /* =====================================================================
@@ -1057,11 +1139,11 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     if (size > 30e6) throw new Error('ไฟล์ที่จะส่งใหญ่เกิน ลองตัดคลิปให้สั้นลง')
     busy('🤖 ' + label + ' …', 0.15); const sub = $('#bsub'); if (sub) sub.textContent = 'กำลังส่งให้ Gemini (' + (size / 1e6).toFixed(1) + ' MB) · ปกติใช้ 10–60 วินาที'
     let p = 0.15; const tick = setInterval(() => { p = Math.min(0.92, p + 0.03); busy('🤖 ' + label + ' …', p) }, 1500)
-    try { const r = await api('gemini', { system: SYS, prompt: ctxText() + '\n\n' + prompt, media: media || [], json: !!json }); setStat(true, r.model); return json ? parseJSON(r.text) : r.text }
+    try { const r = await api('gemini', { system: SYS, prompt: ctxText() + '\n\n' + prompt, media: media || [], json: !!json, provider: aiProv() }); setStat(true, r.model, '', r); return json ? parseJSON(r.text) : r.text }
     finally { clearInterval(tick); busy(null) }
   }
-  function setStat(ok, model, msg) { const s = $('#aistat'); s.innerHTML = ok ? '<span class="ok">✅ เชื่อมต่อแล้ว' + (model ? ' · ' + esc(model) : '') + '</span>' : '<span style="color:var(--red)">⚠️ ' + esc(msg || 'เชื่อมต่อไม่ได้') + '</span>' }
-  $('#aiping').onclick = async () => { $('#aistat').textContent = 'กำลังทดสอบ…'; try { const r = await api('gemini', { prompt: 'ตอบคำเดียวว่า พร้อม' }, 60000); setStat(true, r.model); toast('Gemini ตอบว่า: ' + r.text.trim().slice(0, 40)) } catch (e) { setStat(false, '', e.message); toast(e.message, true, 6000) } }
+  function setStat(ok, model, msg, r) { const s = $('#aistat'); s.innerHTML = ok ? '<span class="ok">✅ ' + (r && r.provider ? esc(({ gemini: 'Gemini', groq: 'Groq', openrouter: 'OpenRouter' })[r.provider] || r.provider) : 'เชื่อมต่อแล้ว') + (model ? ' · ' + esc(model) : '') + '</span>' + (r && r.tried && r.tried.length ? ' <span class="note" title="' + esc(r.tried.join('\n')) + '">(สลับเจ้าให้แล้ว)</span>' : '') : '<span style="color:var(--red)">⚠️ ' + esc(msg || 'เชื่อมต่อไม่ได้') + '</span>' }
+  $('#aiping').onclick = async () => { $('#aistat').textContent = 'กำลังทดสอบ…'; try { const r = await api('gemini', { prompt: 'ตอบคำเดียวว่า พร้อม', provider: aiProv() }, 60000); setStat(true, r.model, '', r); aiReady(); toast('Gemini ตอบว่า: ' + r.text.trim().slice(0, 40)) } catch (e) { setStat(false, '', e.message); toast(e.message, true, 6000) } }
   const tsLink = (s) => esc(s).replace(/\b(\d{1,2}):(\d{2}(?:\.\d)?)\b|\b(\d{1,3}(?:\.\d)?)\s*(?:วิ|วินาที|s\b)/g, (m, mm, ss, sec) => { const t = sec != null ? +sec : +mm * 60 + +ss; return '<span class="tsl" data-seek="' + t + '">' + m + '</span>' })
   function showOut(html) { const r = $('#aires'); r.innerHTML = '<div class="aiout">' + html + '</div>'; r.scrollIntoView({ behavior: 'smooth', block: 'start' }); return r.firstChild }
   $('#aires').addEventListener('click', (e) => { const s = e.target.closest('[data-seek]'); if (s) { stop(); seek(Math.min(+s.dataset.seek, total())) } })
@@ -1243,7 +1325,122 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
     showOut('<h4>💡 Gemini ตอบ</h4><div class="txt">' + tsLink(t) + '</div>')
   }
 
-  const AIFN = { script: aiScript, subs: aiSubs, cuts: aiCuts, highlights: aiHighlights, style: aiStyle, review: aiReview, ask: aiAsk }
+
+  /* =====================================================================
+     v35: เลือก AI · ตัดลงจังหวะเพลง · ซูมเน้น · ครอปตามวัตถุ · เสียงพากย์ AI
+     ===================================================================== */
+  const PVK = 've_aiprov'
+  const aiProv = () => $('#aiprov').value || 'auto'
+  try { $('#aiprov').value = localStorage.getItem(PVK) || 'auto' } catch (e) { /* */ }
+  $('#aiprov').onchange = () => { try { localStorage.setItem(PVK, aiProv()) } catch (e) { /* */ } aiReady() }
+  async function aiReady() {
+    try {
+      const st = await api('aiStatus', {}, 30000), L = ['gemini', 'groq', 'openrouter'].map((k) => (st[k].ready ? '✅ ' : '⚪ ') + st[k].name + (st[k].ready ? ' <small>(' + esc(st[k].media) + (k === 'gemini' && st[k].keys > 1 ? ' · ' + st[k].keys + ' key' : '') + ')</small>' : ' <small>(ยังไม่ใส่ key)</small>'))
+      $('#aiready').innerHTML = 'AI ที่ตั้งไว้ในชีตกลาง: ' + L.join(' · ') + (aiProv() !== 'auto' && st[aiProv()] && !st[aiProv()].ready ? ' <b style="color:var(--red)">— เจ้าที่เลือกยังไม่มี key</b>' : '')
+    } catch (e) { $('#aiready').textContent = 'ยังตรวจสถานะ AI ไม่ได้ (' + e.message + ')' }
+  }
+  { const b = $('#tabs [data-tab=ai]'); if (b) b.addEventListener('click', () => { if (!aiReady.done) { aiReady.done = 1; aiReady() } }) }
+
+  /* ---------- 🥁 หาจังหวะเพลง ---------- */
+  function detectBeats(buf) {
+    const sr = buf.sampleRate, hop = Math.round(sr * 0.01), n = Math.floor(buf.length / hop), chs = []
+    for (let k = 0; k < buf.numberOfChannels; k++) chs.push(buf.getChannelData(k))
+    const env = new Float32Array(n); let prev = 0
+    for (let i = 0; i < n; i++) { let e = 0; for (const c of chs) for (let j = i * hop, m = j + hop; j < m; j += 2) e += c[j] * c[j]; const le = Math.log(1e-9 + e); env[i] = Math.max(0, le - prev); prev = le }
+    // ทำให้เรียบ + ลบค่าเฉลี่ยเคลื่อนที่
+    const on = new Float32Array(n), W2 = 15; let acc = 0
+    for (let i = 0; i < n; i++) { acc += env[i] - (i > 2 * W2 ? env[i - 2 * W2 - 1] : 0); const mean = acc / Math.min(i + 1, 2 * W2 + 1); on[i] = Math.max(0, env[i] - mean) }
+    // หาความเร็ว (70–180 BPM) จาก autocorrelation
+    const lo = Math.round(6000 / 180), hi = Math.round(6000 / 70), M = Math.min(n, 6000); let best = 0, lag = 50
+    for (let L = lo; L <= hi; L++) { let sum = 0; for (let i = L; i < M; i++) sum += on[i] * on[i - L]; const w = sum * (1 - 0.15 * Math.abs(Math.log2(L / 50))); if (w > best) { best = w; lag = L } }
+    // หาเฟส
+    let ph = 0, bp = -1; for (let o = 0; o < lag; o++) { let sum = 0; for (let i = o; i < n; i += lag) sum += on[i]; if (sum > bp) { bp = sum; ph = o } }
+    const beats = []; for (let i = ph; i < n; i += lag) { let bi = i, bv = on[i]; for (let d = -3; d <= 3; d++) if (on[i + d] > bv) { bv = on[i + d]; bi = i + d } beats.push(bi * 0.01) }
+    return { bpm: 6000 / lag, beats: beats, dur: buf.duration }
+  }
+  $('#beatgo').onclick = async () => {
+    if (!MUSIC) return toast('ใส่เพลงประกอบที่แท็บ 🎵 เสียง ก่อน', true)
+    if (CL.length < 2) return toast('ต้องมีอย่างน้อย 2 ช็อต', true)
+    if (VOICE && !confirm('มีเสียงพากย์อยู่ — การจัดจุดตัดตามจังหวะจะทำให้ภาพไม่ตรงกับประโยคพากย์เป๊ะเหมือนเดิม (ซับยังอยู่ที่เดิม) ทำต่อไหม?')) return
+    busy('🥁 กำลังฟังจังหวะเพลง…', 0.3)
+    try {
+      if (!MUSIC.file) { const r = await fetch(MUSIC.el.src); MUSIC.file = await r.blob() }
+      const buf = await decodeMedia(MUSIC.file, 'music:' + MUSIC.name), bt = MUSIC.bt || (MUSIC.bt = detectBeats(buf))
+      const every = +$('#bt-every').value, mn = +$('#bt-min').value, grid = []
+      for (let t = 0; t < 600; t += bt.dur) { bt.beats.forEach((b, k) => { if (k % every === 0) grid.push(t + b) }); if (bt.dur < 1) break }
+      let t0 = 0, moved = 0, fixed = 0
+      for (let i = 0; i < CL.length - 1; i++) {
+        const c = CL[i], l0 = len(c), want = t0 + l0, maxL = c.kind === 'video' ? Math.max(0.2, (c.m.dur || c.el.duration || l0) - c.in) + (c.hold || 0) : 60
+        let bestT = null; for (const g of grid) { const L = g - t0; if (L < mn || L > maxL) continue; if (bestT == null || Math.abs(g - want) < Math.abs(bestT - want)) bestT = g }
+        if (bestT == null || Math.abs(bestT - want) > Math.max(0.9, l0 * 0.6)) { t0 += l0; continue }
+        const L = bestT - t0
+        if (c.kind === 'video') { const src = Math.min(L, (c.m.dur || c.el.duration || L) - c.in); c.out = c.in + Math.max(0.2, src); c.hold = Math.max(0, L - (c.out - c.in)) } else { c.out = c.in + L; c.hold = 0 }
+        if (Math.abs(L - l0) > 0.02) moved++; else fixed++; t0 += len(c)
+      }
+      reset(); busy(null)
+      $('#beatinfo').textContent = '✓ จังหวะเพลง ~' + Math.round(bt.bpm) + ' BPM · เลื่อนจุดตัด ' + moved + ' จุด' + (fixed ? ' · ตรงอยู่แล้ว ' + fixed + ' จุด' : '') + ' · ความยาวรวม ' + fmt(total())
+      toast('จัดจุดตัดตามจังหวะแล้ว กด ▶ ดูได้เลย')
+    } catch (e) { busy(null); toast('ฟังจังหวะเพลงไม่ได้: ' + e.message, true, 5000) }
+  }
+
+  /* ---------- 🔍 ซูมเน้น ---------- */
+  function drawZooms() {
+    $('#zmlist').innerHTML = ZOOMS.length ? 'ซูมเน้น ' + ZOOMS.length + ' จุด: ' + ZOOMS.map((z, i) => '<span class="tsl" data-zs="' + z.t + '">' + fmt(z.t) + '</span> ×' + z.s.toFixed(2) + (z.why ? ' (' + esc(z.why) + ')' : '') + ' <a href="#" data-zd="' + i + '">✕</a>').join(' · ') : ''
+  }
+  $('#zmlist').addEventListener('click', (e) => { const d = e.target.closest('[data-zd]'), s2 = e.target.closest('[data-zs]'); if (d) { e.preventDefault(); ZOOMS.splice(+d.dataset.zd, 1); drawZooms(); renderAt(T) } else if (s2) { stop(); seek(+s2.dataset.zs) } })
+  $('#zmadd').onclick = () => { if (!CL.length) return; ZOOMS.push({ t: T, d: 0.9, s: +$('#zm-s').value || 1.2 }); ZOOMS.sort((a, b) => a.t - b.t); drawZooms(); renderAt(T); toast('ใส่ซูมที่ ' + fmt(T)) }
+  $('#zmclr').onclick = () => { ZOOMS = []; drawZooms(); renderAt(T) }
+  async function aiZooms() {
+    const subs = SUBS.filter((x) => x.text && x.style !== 'hook')
+    if (!subs.length) throw new Error('ยังไม่มีซับ — ทำซับก่อน (สร้างคลิปจากสคริปต์ หรือ 💬 ให้ AI ทำซับ)')
+    const n = +$('#zm-n').value, sv = +$('#zm-s').value
+    const j = await gem('เลือกคำเด็ดสำหรับซูม', 'ซับของคลิป (เวลาเป็นวินาที):\n' + subs.map((x) => '[' + x.a.toFixed(2) + '–' + x.b.toFixed(2) + '] ' + x.text).join('\n') +
+      '\n\nเลือกช่วงที่ควร "ซูมกระแทก" เพื่อเน้นคำขาย เช่น ราคา โปรโมชัน จุดเด่นสินค้า คำชวนซื้อ ประมาณ ' + n + ' จุด ไม่ติดกันเกินไป (ห่างกันอย่างน้อย 2 วินาที)' +
+      '\nตอบเป็น JSON: {"zooms":[{"t": เวลาเริ่ม (วินาที ตรงกับคำนั้น), "d": ยาว 0.6–1.5 วินาที, "word": "คำที่เน้น"}]}', [], true)
+    const L = (j.zooms || []).map((z) => ({ t: Math.max(0, num(z.t)), d: Math.min(2, Math.max(0.4, num(z.d, 0.9))), s: sv, why: String(z.word || '').slice(0, 20) })).filter((z) => z.t < total())
+    if (!L.length) throw new Error('AI ไม่ได้เลือกจุดซูม ลองใหม่อีกครั้ง')
+    ZOOMS = L.sort((a, b) => a.t - b.t); drawZooms(); renderAt(T)
+    showOut('<h4>🔍 ใส่ซูมเน้นแล้ว ' + L.length + ' จุด</h4><div class="txt">' + L.map((z) => '<span class="tsl" data-seek="' + z.t + '">' + fmt(z.t) + '</span> ' + esc(z.why)).join('<br>') + '</div><p class="note">ลบ/เพิ่มเองได้ที่แท็บ 🎬 คลิป</p>')
+  }
+
+  /* ---------- 🎯 ครอปตามวัตถุ ---------- */
+  async function aiReframe() {
+    if (!CL.length) throw new Error('ยังไม่มีคลิป')
+    const what = $('#rf-what').value.trim(), L = CL.slice(0, 30), media = []
+    busy('🎯 กำลังเตรียมภาพแต่ละช็อต…', 0.1)
+    for (let i = 0; i < L.length; i++) { const c = L[i], f = (await framesOf(c.m, [c.in + Math.max(0, c.out - c.in) / 2], 320))[0]; media.push({ label: 'ช็อต ' + (i + 1), data: f }) }
+    busy(null)
+    const j = await gem('หาตำแหน่งวัตถุในแต่ละช็อต', 'ภาพแต่ละช็อตของคลิป (ช็อต 1–' + L.length + ') จะถูกครอปเป็นแนวตั้ง ' + W + '×' + H + '\nหาตำแหน่งกึ่งกลางของ' + (what ? ' "' + what + '"' : 'สินค้าหรือคนที่เป็นจุดสนใจหลัก') + ' ในแต่ละภาพ' +
+      '\nตอบเป็น JSON: {"shots":[{"shot": เลขช็อต, "x": 0–1 (0=ซ้ายสุด 1=ขวาสุด), "y": 0–1 (0=บนสุด 1=ล่างสุด), "what": "สิ่งที่เจอ"}]} ถ้าไม่มีวัตถุชัดเจนให้ x=0.5 y=0.5', media, true)
+    let n = 0
+    ;(j.shots || []).forEach((q) => { const c = L[num(q.shot) - 1]; if (!c) return; c.fx = Math.min(1, Math.max(0, num(q.x, 0.5))); c.fy = Math.min(1, Math.max(0, num(q.y, 0.5))); n++ })
+    if (!n) throw new Error('AI ไม่ได้บอกตำแหน่ง ลองใหม่อีกครั้ง')
+    Object.keys(SNAP).forEach((x) => delete SNAP[x]); drawClips(); renderAt(T)
+    showOut('<h4>🎯 ครอปตามวัตถุแล้ว ' + n + ' จาก ' + L.length + ' ช็อต</h4><div class="txt">' + (j.shots || []).map((q) => 'ช็อต ' + esc(q.shot) + ': ' + esc(q.what || '') + ' (' + Math.round(num(q.x, 0.5) * 100) + '%, ' + Math.round(num(q.y, 0.5) * 100) + '%)').join('<br>') + '</div><p class="note">ช็อตที่ครอปจะเต็มจอเสมอ · ยกเลิกรายช็อตได้ที่แท็บ 🎬 คลิป</p>')
+  }
+  $('#rfclear').onclick = () => { CL.forEach((c) => { delete c.fx; delete c.fy }); Object.keys(SNAP).forEach((x) => delete SNAP[x]); drawClips(); renderAt(T); toast('ยกเลิกครอปทุกช็อตแล้ว') }
+
+  /* ---------- 🎙️ เสียงพากย์ AI ---------- */
+  function pcmWav(b64, rate) {
+    const bin = atob(b64), n = bin.length >> 1, b = new ArrayBuffer(44 + n * 2), v = new DataView(b)
+    const ws = (o, x) => { for (let i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)) }
+    ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 2, true)
+    const u8 = new Uint8Array(b, 44); for (let i = 0; i < n * 2; i++) u8[i] = bin.charCodeAt(i)
+    return new Blob([b], { type: 'audio/wav' })
+  }
+  $('#ttsgo').onclick = async () => {
+    const lines = $('#script').value.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\[[\d,\s-]+\]\s*/, ''))
+    if (!lines.length) return toast('เขียนสคริปต์ในขั้นที่ 2 ก่อน (1 บรรทัด = 1 ประโยค)', true)
+    busy('🎙️ AI กำลังพากย์…', 0.2); const tk = setInterval(() => busy('🎙️ AI กำลังพากย์…', 0.6), 2500)
+    try {
+      const r = await api('aiTts', { text: lines.join('\n'), voice: $('#tts-voice').value, style: $('#tts-style').value }, 180000)
+      const f = new File([pcmWav(r.data, r.rate || 24000)], 'ai-voice-' + $('#tts-voice').value + '.wav', { type: 'audio/wav' })
+      await setVoice(f); toast('ได้เสียงพากย์ AI แล้ว (' + fmt(VOICE.dur) + ') กด 🤖 สร้างคลิปเบื้องต้น ได้เลย', false, 5000)
+    } catch (e) { toast('สร้างเสียงพากย์ไม่ได้: ' + e.message, true, 7000) }
+    finally { clearInterval(tk); busy(null) }
+  }
+
+  const AIFN = { script: aiScript, subs: aiSubs, cuts: aiCuts, highlights: aiHighlights, style: aiStyle, review: aiReview, ask: aiAsk, zooms: aiZooms, reframe: aiReframe }
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-ai]'); if (!b || !AIFN[b.dataset.ai]) return
     if (AIBUSY) return toast('รอให้ Gemini ทำงานก่อนหน้าเสร็จก่อน', true)
@@ -1253,6 +1450,54 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
   const aiTabBtn = $('#tabs [data-tab=ai]'); if (aiTabBtn) aiTabBtn.addEventListener('click', fillSrc)
   fillSrc()
 
+})()
+
+/* ---- Gemini Omni: ช่วยเขียนพรอมต์ แล้วคัดลอกไปวางในแอป Gemini (ไม่ใช้ API) ---- */
+;(() => {
+  const g = (id) => document.getElementById(id), v = (id) => (g(id).value || '').trim(), en = (id) => v(id).replace(/\s*\(.*\)\s*$/, '')
+  const TPL = {
+    product: { subj: 'สินค้าตามรูปอ้างอิง วางบนแท่นหินสีดำ', act: 'สินค้าอยู่นิ่ง กล้องค่อยๆ หมุนรอบ', loc: 'สตูดิโอพื้นหลังมืด', shot: 0, ang: 0, move: 1, light: 3, style: 2, audio: 'เสียงดนตรีเบาๆ แบบโฆษณา ไม่มีคนพูด', ref: 'รูปที่ 1 = หน้าตาสินค้า (ห้ามเปลี่ยนรูปทรง ฉลาก โลโก้)' },
+    food: { subj: '', act: 'ไอร้อนลอยขึ้นช้าๆ ซอสค่อยๆ ไหลลงมา', loc: 'บนโต๊ะไม้ในร้าน', shot: 1, ang: 0, move: 0, light: 0, style: 1, audio: 'เสียงบรรยากาศร้านอาหาร เสียงซ่าเบาๆ ไม่มีเพลง', ref: 'รูปที่ 1 = หน้าตาอาหาร' },
+    shop: { subj: 'หน้าร้าน Delish ตามรูปอ้างอิง', act: 'ลูกค้าเดินเลือกสินค้าอย่างเป็นธรรมชาติ', loc: 'ช่วงเช้า แสงแดดอ่อน', shot: 4, ang: 0, move: 0, light: 0, style: 0, audio: 'เสียงบรรยากาศร้าน ไม่มีเพลง', ref: 'รูปที่ 1 = หน้าร้าน' },
+    walk: { subj: 'ผู้หญิงอายุราว 25 ปี ถือถุงผลไม้', act: 'เดินช้าๆ บนทางเท้าในเมือง', loc: 'ถนนในเมือง ช่วงเย็น', shot: 3, ang: 0, move: 2, light: 1, style: 0, audio: 'เสียงบรรยากาศเมือง เพลงเบาๆ', ref: '' }
+  }
+  const sel = (id, i) => { g(id).selectedIndex = i }
+  function build() {
+    if (v('om-mode') === 'edit') {
+      g('om-out').value = `แก้คลิปล่าสุด: คงไว้เหมือนเดิมทุกอย่าง ได้แก่ ${v('om-keep') || 'ทุกอย่าง'}\nเปลี่ยนเฉพาะ: ${v('om-chg') || '(ระบุสิ่งที่จะเปลี่ยน)'}\nห้ามเปลี่ยนส่วนอื่นนอกจากนี้`
+      return
+    }
+    const subj = v('om-subj') || v('ai-topic'), ar = v('om-ar').split(' ')[0], no = [...document.querySelectorAll('.om-no:checked')].map((c) => c.value)
+    const L = []
+    L.push(`สร้างวิดีโอสัดส่วน ${ar}${ar === '9:16' ? ' (เว้นพื้นที่ปลอดภัยด้านบนและล่างสำหรับปุ่มของแอป)' : ''}`)
+    if (subj) L.push(`ตัวหลัก: ${subj}`)
+    if (v('om-act')) L.push(`สิ่งที่เกิดขึ้น: ${v('om-act')}`)
+    if (v('om-loc')) L.push(`สถานที่/เวลา: ${v('om-loc')}`)
+    L.push(`กล้อง: ${en('om-shot')}, ${en('om-ang')}, ${en('om-move')}`)
+    L.push(`แสง: ${en('om-light')}`)
+    L.push(`สไตล์: ${en('om-style')} (สไตล์เดียวทั้งคลิป)`)
+    if (v('om-audio')) L.push(`เสียง: ${v('om-audio')}`)
+    if (v('om-text')) L.push(`ข้อความบนจอ (ภาษาไทย สะกดตามนี้ทุกตัวอักษร): ${v('om-text')}`)
+    if (v('om-ref')) L.push(`ไฟล์อ้างอิงที่แนบ: ${v('om-ref')}`)
+    if (no.length) L.push(`ข้อห้าม: ${no.join(' · ')}`)
+    L.push('ลำดับความสำคัญ: 1) หน้าตาตัวหลักตรงตามอ้างอิง 2) การเคลื่อนกล้อง 3) แสงและสไตล์')
+    g('om-out').value = L.join('\n')
+  }
+  g('om-tpl').addEventListener('change', () => {
+    const t = TPL[v('om-tpl')]; if (!t) return
+    g('om-subj').value = t.subj || v('ai-topic'); g('om-act').value = t.act; g('om-loc').value = t.loc; g('om-audio').value = t.audio; g('om-ref').value = t.ref
+    sel('om-shot', t.shot); sel('om-ang', t.ang); sel('om-move', t.move); sel('om-light', t.light); sel('om-style', t.style); sel('om-ar', 0); build()
+  })
+  g('om-mode').addEventListener('change', () => { const e = v('om-mode') === 'edit'; g('om-new').style.display = e ? 'none' : ''; g('om-edit').style.display = e ? '' : 'none'; build() })
+  g('omni').querySelectorAll('input,select').forEach((el) => { if (el.id !== 'om-tpl' && el.id !== 'om-mode') el.addEventListener('input', build); el.addEventListener('change', () => { if (el.id !== 'om-tpl' && el.id !== 'om-mode') build() }) })
+  async function copy() {
+    const t = g('om-out').value.trim(); if (!t) { build() }
+    try { await navigator.clipboard.writeText(g('om-out').value); g('om-msg').textContent = '✓ คัดลอกพรอมต์แล้ว — ไปที่ Gemini แนบไฟล์อ้างอิง แล้วกดวาง (Ctrl+V / กดค้างแล้ววาง) แล้วส่ง'; return true }
+    catch (e) { g('om-out').select(); g('om-msg').textContent = 'คัดลอกอัตโนมัติไม่ได้ — คลุมข้อความในช่องพรอมต์แล้วกดคัดลอกเอง'; return false }
+  }
+  g('om-copy').addEventListener('click', copy)
+  g('om-go').addEventListener('click', async () => { await copy(); const w = window.open('https://gemini.google.com/app', '_blank'); if (!w) g('om-msg').innerHTML += ' · <a href="https://gemini.google.com/app" target="_blank" rel="noopener">กดเปิด Gemini ที่นี่</a>' })
+  build()
 })()
 </script>
 </body>
