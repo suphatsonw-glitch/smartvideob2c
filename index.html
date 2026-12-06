@@ -314,7 +314,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
  * เขียนรูปแบบเดียวกับ GLFX ในแอพ: key: ['ชื่อไทย', 'GLSL ที่มีฟังก์ชัน vec4 transition(vec2 uv)']
  * ใช้ตัวแปรเดียวกับแอพ: progress, ratio, getFromColor(), getToColor()  (uv เริ่มที่มุมซ้ายล่าง)
  * ไม่ซ้ำกับ 24 แบบที่แอพมีอยู่แล้ว
- * จัดทำโดย Suphason.w
+ * จัดทำโดย Suphatson.w
  */
 (function (g) {
   var RND = 'float rnd(vec2 co){return fract(sin(dot(co,vec2(12.9898,78.233)))*43758.5453);}\n';
@@ -378,7 +378,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
  * สร้างเสียงด้วยโค้ด (Web Audio) ไม่มีไฟล์ mp3 ไม่ติดลิขสิทธิ์
  * ตัด 7 เสียงที่แอพมีเป็น mp3 อยู่แล้วออก (วูบ, ปัดเร็ว, ป๊อป, ติ๊ง, วิบวับ, คลิก, กริ๊งขายได้)
  * key ที่ใช้ในแอพ = 'fx_' + id  เช่น 'fx_boom'
- * จัดทำโดย Suphason.w
+ * จัดทำโดย Suphatson.w
  */
 (function (global) {
   'use strict';
@@ -980,7 +980,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
  * ฟิลเตอร์สีชุดเสริม สำหรับแอพตัดต่อคลิป (smartvideob2c) และแอพแต่งรูป — v1.0
  * รูปแบบเดียวกับ FILTERS / FCSS ในแอพ: ค่าเป็น CSS filter ใช้กับ ctx.filter ได้ทันที
  * ไม่ซ้ำกับ 6 แบบเดิม (สดใส, อบอุ่น, โทนเย็น, สว่างขึ้น, วินเทจ, ขาวดำ)
- * จัดทำโดย Suphason.w
+ * จัดทำโดย Suphatson.w
  */
 (function (g) {
   // [key, ชื่อไทย, กลุ่ม, CSS filter]
@@ -1042,7 +1042,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
  * วาดทีละบรรทัดในลูป lines.forEach ของ drawCaption() — ใช้ระบบตำแหน่ง ขนาด ฟอนต์ เดิมของแอพทั้งหมด
  * ไม่ซ้ำกับ 7 แบบเดิม (ขาวขอบดำ, เด้งทีละคำ, กล่องเขียว, การ์ดขาว, กล่องดำโปร่ง, กล่องเหลือง, หัวเรื่องใหญ่)
  * รองรับภาษาไทย: แบบที่วาดทีละตัวจะตัดเป็น "กลุ่มตัวอักษร" (สระ/วรรณยุกต์ติดกับพยัญชนะ) ไม่แยกขาด
- * จัดทำโดย Suphason.w
+ * จัดทำโดย Suphatson.w
  */
 (function (g) {
   'use strict';
@@ -1233,7 +1233,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
  *  - ฟอนต์ Google Fonts 26 ตัว (ไทย 17 + อังกฤษ 9) โหลดผ่านลิงก์เดียวกับที่แอพใช้อยู่
  *  - Montserrat, Roboto ใช้ไฟล์ที่มีอยู่แล้วในโฟลเดอร์ fonts/ ของแอพ (ตอนนี้มีไฟล์แต่ยังไม่ได้ใช้)
  *  - เอกมัย มาตรฐาน, หมาจ๋า, สนุกจัง ไฟล์ .woff อยู่ใน fonts/ (มากับชุดเสริมนี้)
- * จัดทำโดย Suphason.w
+ * จัดทำโดย Suphatson.w
  */
 (function (g) {
   if (typeof document === 'undefined') return;
@@ -1281,7 +1281,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
  * - music_sw_*   : Swara Sound Background Music Pack Vol.1 (25 เพลง) — ใช้ในแอพ/วิดีโอ/โฆษณาได้ ไม่ต้องให้เครดิต
  * - music_lofi_* : Open Lo-Fi (เลือกมา 20 เพลง) — CC0 สาธารณสมบัติ
  * ทุกไฟล์แปลงเป็น MP3 128 kbps และปรับความดังให้เท่ากันแล้ว (-16 LUFS)
- * จัดทำโดย Suphason.w
+ * จัดทำโดย Suphatson.w
  */
 (function (g) {
   g.FX_MUSIC = [
@@ -1350,7 +1350,7 @@ input[type=range] { width: 100%; accent-color: var(--green); } input[type=color]
  * YouTubeSFX Free Starter Pack (https://youtubesfx.com/free-sfx-pack/) 40 เสียง
  * ไฟล์อยู่ที่ audio/<key>.mp3 — sfxBuf() เดิมของแอพโหลดได้เลย ไม่ต้องแก้
  * เงื่อนไข: ใช้เชิงพาณิชย์และในแอพได้ ไม่ต้องให้เครดิต แต่ห้ามแจกหรือขายไฟล์เสียงแยกเป็นชุด
- * จัดทำโดย Suphason.w
+ * จัดทำโดย Suphatson.w
  */
 (function (g) {
   g.FX_SFX_FILES = [
